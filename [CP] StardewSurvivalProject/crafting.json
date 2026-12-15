@@ -24,7 +24,7 @@
                 "Ionizing Machine": "(O)335 10 (O)334 10 (O)787 2/Field/{{ModId}}_IonizingMachine/true/none/",
                 "Portable Cooler": "(O)335 5 (O)334 10 (O)388 20/Field/{{ModId}}_Cooler/true/default/",
                 "Mini Fridge": "(O)335 15 (O)336 5 (O)337 2 (O)334 20/Field/{{ModId}}_MiniFridge/true/none/",
-                "Freezer": "(O)335 20 (O)336 10 (O)337 5 (O)787 5/Field/{{ModId}}_Freezer/true/none/"
+                "Chest Freezer": "(O)335 20 (O)336 10 (O)337 5 (O)787 5/Field/{{ModId}}_Freezer/true/none/"
             }
         }
     ]

@@ -106,7 +106,6 @@
     "name": "Joja Cola",
     "value": 5
   },
-  //PPJA Items
   {
     "name": "*Soda",
     "value": 8
@@ -233,12 +232,4 @@
     "name": "Strawberry Ice Cream Soda",
     "value": 8
   }
-  //{
-  //  "name": "Alexander Cocktail",
-  //  "value": 5
-  //},
-  //{
-  //  "name": "Americano",
-  //  "value": 5
-  //}
 ]

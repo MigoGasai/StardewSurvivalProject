@@ -165,9 +165,9 @@
                     "ItemId": "{{ModId}}_JojaFreshWater",
                     "Price": 45
                 },
-                "{{ModId}}_JojaSportsDrink": {
-                    "Id": "{{ModId}}_JojaSportsDrink",
-                    "ItemId": "{{ModId}}_JojaSportsDrink",
+                "{{ModId}}_JojaSportDrink": {
+                    "Id": "{{ModId}}_JojaSportDrink",
+                    "ItemId": "{{ModId}}_JojaSportDrink",
                     "Price": 100
                 }
             }

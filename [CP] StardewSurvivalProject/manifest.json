@@ -5,7 +5,11 @@
     "Description": "Content Patcher content pack for new items added to support StardewSurvivalProject's new mechanic",
     "UniqueID": "neroyuki.rlvalleycpitems",
     "UpdateKeys": [],
+    "Dependencies": [
+        { "UniqueID": "neroyuki.rlvalley", "IsRequired": true }
+    ],
     "ContentPackFor": {
-        "UniqueID": "Pathoschild.ContentPatcher"
+        "UniqueID": "Pathoschild.ContentPatcher",
+        "MinimumVersion": "2.0.0"
     }
 }

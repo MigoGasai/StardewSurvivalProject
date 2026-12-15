@@ -4,7 +4,7 @@
             "Action": "EditData",
             "Target": "Data/Machines",
             "Entries": {
-                "{{ModId}}_(bc)airConditioner": {
+                "(BC){{ModId}}_AirConditioner": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_AirConditioner",
@@ -25,7 +25,7 @@
                     ],
                     "AllowFairyDust": false
                 },
-                "{{ModId}}_(bc)airCooler": {
+                "(BC){{ModId}}_AirCooler": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_AirCooler",
@@ -46,7 +46,7 @@
                     ],
                     "AllowFairyDust": false
                 },
-                "{{ModId}}_(bc)fan": {
+                "(BC){{ModId}}_Fan": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_Fan",
@@ -67,7 +67,7 @@
                     ],
                     "AllowFairyDust": false
                 },
-                "{{ModId}}_(bc)groundwaterCollector": {
+                "(BC){{ModId}}_GroundwaterCollector": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_GroundwaterCollector",
@@ -88,7 +88,7 @@
                     ],
                     "AllowFairyDust": true
                 },
-                "{{ModId}}_(bc)iceMachine": {
+                "(BC){{ModId}}_IceMachine": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_IceMachine",
@@ -109,7 +109,7 @@
                     ],
                     "AllowFairyDust": true
                 },
-                "{{ModId}}_(bc)magicalMedicineStove": {
+                "(BC){{ModId}}_MagicalMedicineStove": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_MagicalMedicineStove",
@@ -138,7 +138,7 @@
                     ],
                     "AllowFairyDust": false
                 },
-                "{{ModId}}_(bc)medicineWorktable": {
+                "(BC){{ModId}}_MedicineWorktable": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_MedicineWorktable",
@@ -167,7 +167,7 @@
                     ],
                     "AllowFairyDust": true
                 },
-                "{{ModId}}_(bc)passiveCooler": {
+                "(BC){{ModId}}_PassiveCooler": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_PassiveCooler",
@@ -189,7 +189,7 @@
                     ],
                     "AllowFairyDust": false
                 },
-                "{{ModId}}_(bc)portableHeater": {
+                "(BC){{ModId}}_PortableHeater": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_PortableHeater",
@@ -210,7 +210,7 @@
                     ],
                     "AllowFairyDust": false
                 },
-                "{{ModId}}_(bc)primitiveWaterFilter": {
+                "(BC){{ModId}}_PrimitiveWaterFilter": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_PrimitiveWaterFilter",
@@ -231,7 +231,7 @@
                     ],
                     "AllowFairyDust": true
                 },
-                "{{ModId}}_(bc)rainCollector": {
+                "(BC){{ModId}}_RainCollector": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_RainCollector",
@@ -253,7 +253,7 @@
                     ],
                     "AllowFairyDust": true
                 },
-                "{{ModId}}_(bc)tallAirConditioner": {
+                "(BC){{ModId}}_TallAirConditioner": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_TallAirConditioner",
@@ -274,7 +274,7 @@
                     ],
                     "AllowFairyDust": false
                 },
-                "{{ModId}}_(bc)ionizingMachine": {
+                "(BC){{ModId}}_IonizingMachine": {
                     "OutputRules": [
                         {
                             "Id": "{{ModId}}_IonizingMachine",

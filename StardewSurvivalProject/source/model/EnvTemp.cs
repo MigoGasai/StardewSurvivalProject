@@ -128,7 +128,7 @@ namespace StardewSurvivalProject.source.model
             //finally, add some randomness XD
             value += rand.NextDouble() * fluctuationTempScale - 0.5 * fluctuationTempScale;
 
-            if (!location.IsOutdoors)
+            if (location != null && !location.IsOutdoors)
             {
                 if (ModConfig.GetInstance().UseDefaultIndoorTemperatureModifier)
                     //cut temperature difference by half if indoor if outside is colder (assume wall can block heat)
@@ -222,7 +222,7 @@ namespace StardewSurvivalProject.source.model
 
             for (int i = playerTileX - proximityCheckBound; i <= playerTileX + proximityCheckBound; i++)
             {
-                for (int j = playerTileY - proximityCheckBound; j <= proximityCheckBound + proximityCheckBound; j++)
+                for (int j = playerTileY - proximityCheckBound; j <= playerTileY + proximityCheckBound; j++)
                 {
                     SObject obj = Game1.currentLocation.getObjectAtTile(i, j);
                     if (obj != null && !nearbyObject.ContainsKey(obj.GetHashCode()))
