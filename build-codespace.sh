@@ -21,9 +21,9 @@ if [ ! -f "$GAME/MonoGame.Framework.dll" ]; then
   rm -rf "$HOME/mg" && mkdir -p "$HOME/mg" && cd "$HOME/mg"
   dotnet new classlib -n mg
   cd mg
-  dotnet add package MonoGame.Framework.DesktopGL
+  dotnet add package MonoGame.Framework.DesktopGL --version 3.8.2.1105
   dotnet restore
-  MG="$(find "$HOME/.nuget/packages" -iname MonoGame.Framework.dll 2>/dev/null | grep -i 'lib/net' | sort | tail -1)"
+  MG="$(find "$HOME/.nuget/packages" -iname MonoGame.Framework.dll 2>/dev/null | grep -i '3.8.2.1105/lib/net6.0' | head -1)"
   echo "MonoGame encontrado em: $MG"
   [ -n "$MG" ] || { echo "ERRO: MonoGame.Framework.dll nao encontrado no cache do NuGet"; exit 1; }
   cp "$MG" "$GAME/"
