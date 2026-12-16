@@ -178,14 +178,14 @@ namespace StardewSurvivalProject.source.harmony_patches
                 int startY = y4 + 20;
                 if (addThirst > 0)
                 {
-                    string thirstText = $"+{addThirst.ToString("#.##")} Hydration";
+                    string thirstText = StardewSurvivalProject.source.utils.I18n.Get("tooltip.hydration", new { amount = addThirst.ToString("#.##") });
                     Utility.drawWithShadow(b, ModEntry.InfoIcon, new Vector2(startX, startY), new Rectangle(0, 0, 10, 10), Color.White, 0f, Vector2.Zero, 3f, flipped: false, 0.95f);
                     Utility.drawTextWithShadow(b, thirstText, font, new Vector2(startX + 34, startY), Game1.textColor);
                     startY += 36;
                 }
                 if (addHunger > 0)
                 {
-                    string hungerText = $"+{addHunger.ToString("#.##")} Hunger";
+                    string hungerText = StardewSurvivalProject.source.utils.I18n.Get("tooltip.hunger", new { amount = addHunger.ToString("#.##") });
                     Utility.drawWithShadow(b, ModEntry.InfoIcon, new Vector2(startX, startY), new Rectangle(10, 0, 10, 10), Color.White, 0f, Vector2.Zero, 3f, flipped: false, 0.95f);
                     Utility.drawTextWithShadow(b, hungerText, font, new Vector2(startX + 34, startY), Game1.textColor);
                     startY += 36;

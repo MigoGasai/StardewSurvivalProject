@@ -39,5 +39,9 @@
   "effect.refreshing.name": "Refrescante",
   "effect.refreshing.description": "Temperatura agradável, deixa você pronto para o trabalho",
   "effect.sprinting.name": "Corrida",
-  "effect.sprinting.description": "Zuuuuuuuuum"
+  "effect.sprinting.description": "Zuuuuuuuuum",
+  "tooltip.hydration": "+{{amount}} Hidratação",
+  "tooltip.hunger": "+{{amount}} Fome",
+  "tooltip.spoil.one": "({{count}}) {{days}} dia para estragar",
+  "tooltip.spoil.many": "({{count}}) {{days}} dias para estragar"
 }

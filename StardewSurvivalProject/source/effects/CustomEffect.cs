@@ -12,9 +12,12 @@ namespace StardewSurvivalProject.source.effects
     {
         public string id;
 
-        public string displayName;
+        // Hold i18n keys; resolved on read so the language chosen after mod load (e.g. Android) is respected.
+        private string displayNameKey;
+        public string displayName => StardewSurvivalProject.source.utils.I18n.Get(displayNameKey);
 
-        public string description;
+        private string descriptionKey;
+        public string description => StardewSurvivalProject.source.utils.I18n.Get(descriptionKey);
 
         public int duration;
 
@@ -27,8 +30,8 @@ namespace StardewSurvivalProject.source.effects
         public CustomEffect(string id, string displayName, string description, Texture2D iconTexture, int duration, BuffEffects effects = null, bool isDebuff = false)
         {
             this.id = id;
-            this.displayName = displayName;
-            this.description = description;
+            this.displayNameKey = displayName;
+            this.descriptionKey = description;
             this.iconTexture = iconTexture;
             this.duration = duration;
             this.effects = effects;

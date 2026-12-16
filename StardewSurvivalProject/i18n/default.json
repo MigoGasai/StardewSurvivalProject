@@ -39,5 +39,9 @@
   "effect.refreshing.name": "Refreshing",
   "effect.refreshing.description": "Lovely temperature, make you so ready for work",
   "effect.sprinting.name": "Sprinting",
-  "effect.sprinting.description": "Zoooooommmmmmm"
+  "effect.sprinting.description": "Zoooooommmmmmm",
+  "tooltip.hydration": "+{{amount}} Hydration",
+  "tooltip.hunger": "+{{amount}} Hunger",
+  "tooltip.spoil.one": "({{count}}) {{days}} day to spoil",
+  "tooltip.spoil.many": "({{count}}) {{days}} days to spoil"
 }

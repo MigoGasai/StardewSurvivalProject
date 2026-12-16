@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using StardewModdingAPI;
@@ -519,8 +519,8 @@ namespace StardewSurvivalProject.source.systems
             foreach (var pile in spoilage.Piles)
             {
                 double rounded = Math.Round(Math.Max(0, pile.DaysRemaining), 1);
-                string dayText = rounded <= 1.0 ? "day" : "days";
-                lines.Add($"({pile.Count}) {rounded:0.#} {dayText} to spoil");
+                string key = rounded <= 1.0 ? "tooltip.spoil.one" : "tooltip.spoil.many";
+                lines.Add(StardewSurvivalProject.source.utils.I18n.Get(key, new { count = pile.Count, days = rounded.ToString("0.#") }));
             }
 
             return lines;
