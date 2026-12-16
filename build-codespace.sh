@@ -21,9 +21,9 @@ if [ ! -f "$GAME/MonoGame.Framework.dll" ]; then
   rm -rf "$HOME/mg" && mkdir -p "$HOME/mg" && cd "$HOME/mg"
   dotnet new classlib -n mg
   cd mg
-  dotnet add package MonoGame.Framework.DesktopGL --version 3.8.2.1105
+  dotnet add package MonoGame.Framework.DesktopGL --version 3.8.1.303
   dotnet restore
-  MG="$(find "$HOME/.nuget/packages/monogame.framework.desktopgl/3.8.2.1105" -iname MonoGame.Framework.dll 2>/dev/null | head -1 || true)"
+  MG="$(find "$HOME/.nuget/packages/monogame.framework.desktopgl/3.8.1.303" -ipath "*lib/net6.0*" -iname MonoGame.Framework.dll 2>/dev/null | head -1 || true)"
   echo "MonoGame encontrado em: ${MG:-nada}"
   if [ -z "$MG" ]; then
     echo "ERRO: MonoGame.Framework.dll nao encontrado. Conteudo do pacote:"
@@ -36,6 +36,6 @@ fi
 echo "== Compilando o mod"
 cd "$ROOT/StardewSurvivalProject"
 rm -rf obj bin
-dotnet restore -p:TargetFramework=net8.0 -p:GamePath="$GAME"
-dotnet build --no-restore -c Release -p:TargetFramework=net8.0 -p:GamePath="$GAME" -p:EnableModDeploy=false -p:EnableModZip=true
+dotnet restore -p:GamePath="$GAME"
+dotnet build --no-restore -c Release -p:GamePath="$GAME" -p:EnableModDeploy=false -p:EnableModZip=true
 echo; echo "Pronto. Procure o .zip em:"; find "$ROOT/StardewSurvivalProject/bin" -name '*.zip'
