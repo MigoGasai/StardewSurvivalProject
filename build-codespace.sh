@@ -18,10 +18,15 @@ fi
 
 echo "== MonoGame (NuGet)"
 if [ ! -f "$GAME/MonoGame.Framework.dll" ]; then
-  mkdir -p "$HOME/mg" && cd "$HOME/mg"
-  [ -d mg ] || dotnet new classlib -n mg >/dev/null
-  cd mg && dotnet add package MonoGame.Framework.DesktopGL --version 3.8.2.1105 >/dev/null && dotnet build -c Release >/dev/null
-  cp "$(find "$HOME/.nuget/packages/monogame.framework.desktopgl" -path '*lib/net6.0/MonoGame.Framework.dll' | head -1)" "$GAME/"
+  rm -rf "$HOME/mg" && mkdir -p "$HOME/mg" && cd "$HOME/mg"
+  dotnet new classlib -n mg
+  cd mg
+  dotnet add package MonoGame.Framework.DesktopGL
+  dotnet restore
+  MG="$(find "$HOME/.nuget/packages" -iname MonoGame.Framework.dll 2>/dev/null | grep -i 'lib/net' | sort | tail -1)"
+  echo "MonoGame encontrado em: $MG"
+  [ -n "$MG" ] || { echo "ERRO: MonoGame.Framework.dll nao encontrado no cache do NuGet"; exit 1; }
+  cp "$MG" "$GAME/"
 fi
 
 echo "== Compilando o mod"
