@@ -15,6 +15,14 @@
     <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.0.2" />
   </ItemGroup>
 
+  <!-- IManifest lives in SMAPI.Toolkit.CoreInterfaces.dll on SMAPI 4.x; only added when building against a game folder that has it -->
+  <ItemGroup Condition="Exists('$(GamePath)/SMAPI.Toolkit.CoreInterfaces.dll')">
+    <Reference Include="SMAPI.Toolkit.CoreInterfaces">
+      <HintPath>$(GamePath)/SMAPI.Toolkit.CoreInterfaces.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
   <ItemGroup>
     <None Update="clothingTempResistantData.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
