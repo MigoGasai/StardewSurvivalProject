@@ -9,11 +9,11 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 echo "== SMAPI (StardewModdingAPI.dll, 0Harmony.dll)"
 mkdir -p "$HOME/smapi" && cd "$HOME/smapi"
-if [ ! -f "$GAME/StardewModdingAPI.dll" ]; then
+if [ ! -f "$GAME/0Harmony.dll" ]; then
   gh release download -R Pathoschild/SMAPI -p '*installer.zip' --clobber
   unzip -q -o ./*installer.zip
   unzip -q -o "$(find . -path '*linux/install.dat' | head -1)" -d out
-  cp out/*.dll "$GAME/"
+  cp out/*.dll out/smapi-internal/*.dll "$GAME/"
 fi
 
 echo "== MonoGame (NuGet)"
