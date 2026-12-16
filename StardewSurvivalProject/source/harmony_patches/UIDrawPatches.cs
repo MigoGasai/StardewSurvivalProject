@@ -24,10 +24,10 @@ namespace StardewSurvivalProject.source.harmony_patches
 
         public static string getTempAdjustmentDescription(double coolingModifier)
         {
-            if (coolingModifier > 4) return $"Cool you down significantly";
-            else if (coolingModifier < -4) return $"Warm you up significantly";
-            else if (coolingModifier > 1) return $"Cool you down slightly";
-            else if (coolingModifier < -1) return $"Warm you up slightly";
+            if (coolingModifier > 4) return StardewSurvivalProject.source.utils.I18n.Get("temp.coolSignificantly");
+            else if (coolingModifier < -4) return StardewSurvivalProject.source.utils.I18n.Get("temp.warmSignificantly");
+            else if (coolingModifier > 1) return StardewSurvivalProject.source.utils.I18n.Get("temp.coolSlightly");
+            else if (coolingModifier < -1) return StardewSurvivalProject.source.utils.I18n.Get("temp.warmSlightly");
 
             return "";
         }

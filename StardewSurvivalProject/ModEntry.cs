@@ -34,6 +34,7 @@ namespace StardewSurvivalProject
         /// <param name="helper">Provides simplified APIs for writing mods.</param>
         public override void Entry(IModHelper helper)
         {
+            StardewSurvivalProject.source.utils.I18n.Init(helper.Translation);
             try
             {
                 ModConfig.GetInstance().SetConfig(this.Helper.ReadConfig<ModConfig>());
@@ -151,8 +152,8 @@ namespace StardewSurvivalProject
             if (sender != Game1.player) return;
 
             int durationHours = ModConfig.GetInstance().MentalBreakDurationHours;
-            string hourText = durationHours == 1 ? "1 hour" : $"{durationHours} hours";
-            Game1.addHUDMessage(new HUDMessage($"Player had a mental breakdown, they spent {hourText} contemplating their life", HUDMessage.error_type));
+            string hourText = durationHours == 1 ? StardewSurvivalProject.source.utils.I18n.Get("duration.hour.one") : StardewSurvivalProject.source.utils.I18n.Get("duration.hour.many", new { count = durationHours });
+            Game1.addHUDMessage(new HUDMessage(StardewSurvivalProject.source.utils.I18n.Get("hud.mentalBreak", new { duration = hourText }), HUDMessage.error_type));
 
             // Apply catharsis buff immediately (6 hours duration)
             var player = gameState?.GetPlayerModel();
@@ -285,7 +286,7 @@ namespace StardewSurvivalProject
                 else
                 {
                     this.Monitor.Log("cant drink from watering can");
-                    Game1.addHUDMessage(new HUDMessage("There is not enough water in your Watering Can", HUDMessage.error_type));
+                    Game1.addHUDMessage(new HUDMessage(StardewSurvivalProject.source.utils.I18n.Get("hud.noWater"), HUDMessage.error_type));
                 }   
             }
             else if (Game1.player.CurrentItem != null && Game1.player.CurrentItem.Name.Equals("Canteen") && isWater && !isOcean)

@@ -50,8 +50,8 @@ namespace StardewSurvivalProject.source.effects
 
             effectDictionary.Add(burnEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/burn",
-                displayName: "Burn",
-                description: "Holy crap you are on fire! Get away from the heat source NOW",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.burn.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.burn.description"),
                 iconTexture: effectIcons.GetValueSafe("Burn"),
                 duration: 1_000
             ));
@@ -59,8 +59,8 @@ namespace StardewSurvivalProject.source.effects
             // starvation effect, desc: You're starving. Please eat something...
             effectDictionary.Add(starvationEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/starvation",
-                displayName: "Starvation",
-                description: "You're starving. Please eat something...",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.starvation.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.starvation.description"),
                 iconTexture: effectIcons.GetValueSafe("Starvation"),
                 duration: 1_000
             ));
@@ -68,8 +68,8 @@ namespace StardewSurvivalProject.source.effects
             // hypothermia effect, desc: Your skin is getting colder. Please seek a shelter and a campfire.
             effectDictionary.Add(hypothermiaEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/hypothermia",
-                displayName: "Hypothermia",
-                description: "Your skin is getting colder. Please seek a shelter and a campfire.",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.hypothermia.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.hypothermia.description"),
                 iconTexture: effectIcons.GetValueSafe("Hypothermia"),
                 duration: 1_000,
                 effects: new BuffEffects
@@ -81,8 +81,8 @@ namespace StardewSurvivalProject.source.effects
             // frostbite effect, desc: Your mind is getting numb. I hope your shelter is nearby...
             effectDictionary.Add(frostbiteEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/frostbite",
-                displayName: "Frostbite",
-                description: "Your mind is getting numb. I hope your shelter is nearby...",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.frostbite.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.frostbite.description"),
                 iconTexture: effectIcons.GetValueSafe("Frostbite"),
                 duration: 1_000,
                 effects: new BuffEffects
@@ -94,8 +94,8 @@ namespace StardewSurvivalProject.source.effects
             // heatstroke effect, desc: The heat is so bad, you begin to sweat non-stop
             effectDictionary.Add(heatstrokeEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/heatstroke",
-                displayName: "Heatstroke",
-                description: "The heat is so bad, you begin to sweat non-stop",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.heatstroke.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.heatstroke.description"),
                 iconTexture: effectIcons.GetValueSafe("Heatstroke"),
                 duration: 1_000
             ));
@@ -103,8 +103,8 @@ namespace StardewSurvivalProject.source.effects
             // dehydration effect, desc: You are as dry as a kindle. Please get yourself something to drink
             effectDictionary.Add(dehydrationEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/dehydration",
-                displayName: "Dehydration",
-                description: "You are as dry as a kindle. Please get yourself something to drink",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.dehydration.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.dehydration.description"),
                 iconTexture: effectIcons.GetValueSafe("Dehydration"),
                 duration: 1_000
             ));
@@ -112,8 +112,8 @@ namespace StardewSurvivalProject.source.effects
             // fever effect, desc: Someday you just feeling sick. You'd better not doing something to heavy
             effectDictionary.Add(feverEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/fever",
-                displayName: "Fever",
-                description: "Someday you just feeling sick. You'd better not doing something to heavy",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.fever.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.fever.description"),
                 iconTexture: effectIcons.GetValueSafe("Fever"),
                 isDebuff: true,
                 duration: 4_800_000
@@ -122,8 +122,8 @@ namespace StardewSurvivalProject.source.effects
             // stomachache effect, desc: Your gut felt some pain, maybe cook your food next time
             effectDictionary.Add(stomachacheEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/stomachache",
-                displayName: "Stomachache",
-                description: "Your gut felt some pain, maybe cook your food next time",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.stomachache.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.stomachache.description"),
                 iconTexture: effectIcons.GetValueSafe("Stomachache"),
                 isDebuff: true,
                 duration: 10_000
@@ -132,8 +132,8 @@ namespace StardewSurvivalProject.source.effects
             // thirst effect, desc: Your throat is dried, it's begging for some liquid
             effectDictionary.Add(thirstEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/thirst",
-                displayName: "Thirst",
-                description: "Your throat is dried, it's begging for some liquid",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.thirst.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.thirst.description"),
                 iconTexture: effectIcons.GetValueSafe("Thirst"),
                 duration: 1_000,
                 effects: new BuffEffects
@@ -146,8 +146,8 @@ namespace StardewSurvivalProject.source.effects
             // hunger effect, desc: Your stomach is growling, better get something to eat
             effectDictionary.Add(hungerEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/hunger",
-                displayName: "Hunger",
-                description: "Your stomach is growling, better get something to eat",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.hunger.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.hunger.description"),
                 iconTexture: effectIcons.GetValueSafe("Hunger"),
                 duration: 1_000,
                 effects: new BuffEffects
@@ -160,8 +160,8 @@ namespace StardewSurvivalProject.source.effects
             // well fed effect, desc: You feel fullfilled, life's good
             effectDictionary.Add(wellFedEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/wellfed",
-                displayName: "Well Fed",
-                description: "You feel fullfilled, life's good",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.wellFed.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.wellFed.description"),
                 iconTexture: effectIcons.GetValueSafe("WellFed"),
                 duration: 1_000,
                 effects: new BuffEffects
@@ -174,8 +174,8 @@ namespace StardewSurvivalProject.source.effects
             // refreshing effect, desc: Lovely temperature, make you so ready for work
             effectDictionary.Add(refreshingEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/refreshing",
-                displayName: "Refreshing",
-                description: "Lovely temperature, make you so ready for work",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.refreshing.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.refreshing.description"),
                 iconTexture: effectIcons.GetValueSafe("Refreshing"),
                 duration: 1_000,
                 effects: new BuffEffects
@@ -188,8 +188,8 @@ namespace StardewSurvivalProject.source.effects
 
             effectDictionary.Add(sprintingEffectIndex, new CustomEffect(
                 id: "neroyuki.rlvalley/sprinting",
-                displayName: "Sprinting",
-                description: "Zoooooommmmmmm",
+                displayName: StardewSurvivalProject.source.utils.I18n.Get("effect.sprinting.name"),
+                description: StardewSurvivalProject.source.utils.I18n.Get("effect.sprinting.description"),
                 iconTexture: effectIcons.GetValueSafe("Sprinting"),
                 duration: 100,
                 effects: new BuffEffects

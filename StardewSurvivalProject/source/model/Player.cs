@@ -87,7 +87,7 @@ namespace StardewSurvivalProject.source.model
 
             hunger.value = Math.Min(hunger.value + addValue, Hunger.DEFAULT_VALUE);
             if (addValue == 0) return;
-            Game1.addHUDMessage(new HUDMessage($"{(addValue >= 0 ? "+" : "") + Math.Round(addValue)} Hunger", (addValue >= 0 ? HUDMessage.stamina_type : HUDMessage.error_type)));
+            Game1.addHUDMessage(new HUDMessage(StardewSurvivalProject.source.utils.I18n.Get("hud.hunger", new { value = (addValue >= 0 ? "+" : "") + Math.Round(addValue) }), (addValue >= 0 ? HUDMessage.stamina_type : HUDMessage.error_type)));
 
             if (addValue > 0 && coolingModifier != 0)
             {
@@ -100,7 +100,7 @@ namespace StardewSurvivalProject.source.model
         {
             thirst.value = Math.Min(thirst.value + addValue, Thirst.DEFAULT_VALUE);
             if (addValue == 0) return;
-            Game1.addHUDMessage(new HUDMessage($"{(addValue >= 0 ? "+" : "") + addValue} Hydration", (addValue >= 0 ? HUDMessage.stamina_type : HUDMessage.error_type)));
+            Game1.addHUDMessage(new HUDMessage(StardewSurvivalProject.source.utils.I18n.Get("hud.hydration", new { value = (addValue >= 0 ? "+" : "") + addValue }), (addValue >= 0 ? HUDMessage.stamina_type : HUDMessage.error_type)));
 
             if (addValue > 0)
             {

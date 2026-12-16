@@ -48,7 +48,7 @@ namespace StardewSurvivalProject.source.harmony_patches
                     {
                         player.mood.AddMoodElement("Skill Level Up", 5, 1440, 
                             "Feeling accomplished after leveling up a skill");
-                        Game1.addHUDMessage(new HUDMessage("You feel accomplished!", HUDMessage.achievement_type));
+                        Game1.addHUDMessage(new HUDMessage(StardewSurvivalProject.source.utils.I18n.Get("hud.accomplished"), HUDMessage.achievement_type));
                     }
                 }
             }
@@ -91,7 +91,7 @@ namespace StardewSurvivalProject.source.harmony_patches
                     {
                         player.mood.AddMoodElement("Caught Trash", -10, 60, 
                             "Frustrated from catching trash while fishing");
-                        Game1.addHUDMessage(new HUDMessage("Ugh, more trash...", HUDMessage.error_type));
+                        Game1.addHUDMessage(new HUDMessage(StardewSurvivalProject.source.utils.I18n.Get("hud.trash"), HUDMessage.error_type));
                     }
                 }
             }

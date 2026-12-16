@@ -6,8 +6,8 @@
             "Entries": {
                 "{{ModId}}_Canteen": {
                     "Name": "Canteen",
-                    "DisplayName": "Canteen",
-                    "Description": "An empty canteen. How about putting some water inside",
+                    "DisplayName": "{{i18n: Canteen.name}}",
+                    "Description": "{{i18n: Canteen.description}}",
                     "Type": "Crafting",
                     "Category": -8,
                     "Price": 1,
@@ -17,8 +17,8 @@
                 },
                 "{{ModId}}_AdvancedMedkit": {
                     "Name": "Advanced Medkit",
-                    "DisplayName": "Advanced Medkit",
-                    "Description": "21st century medical technology in 1 single package baby!",
+                    "DisplayName": "{{i18n: AdvancedMedkit.name}}",
+                    "Description": "{{i18n: AdvancedMedkit.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 200,
@@ -28,8 +28,8 @@
                 },
                 "{{ModId}}_Bandage": {
                     "Name": "Bandage",
-                    "DisplayName": "Bandage",
-                    "Description": "It may seem small, but i can do wonder in dire situation",
+                    "DisplayName": "{{i18n: Bandage.name}}",
+                    "Description": "{{i18n: Bandage.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 50,
@@ -39,8 +39,8 @@
                 },
                 "{{ModId}}_DirtyCanteen": {
                     "Name": "Dirty Canteen",
-                    "DisplayName": "Dirty Canteen",
-                    "Description": "Bring it along with ya. You will need it when you're thirsty",
+                    "DisplayName": "{{i18n: DirtyCanteen.name}}",
+                    "Description": "{{i18n: DirtyCanteen.description}}",
                     "Type": "Basic",
                     "Category": -81,
                     "Price": 20,
@@ -51,8 +51,8 @@
                 },
                 "{{ModId}}_JojaFreshWater": {
                     "Name": "Joja Fresh Water",
-                    "DisplayName": "Joja Fresh Water",
-                    "Description": "A bottle of Joja's fresh water brand. I hope they don't put anything weird inside",
+                    "DisplayName": "{{i18n: JojaFreshWater.name}}",
+                    "Description": "{{i18n: JojaFreshWater.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 20,
@@ -63,8 +63,8 @@
                 },
                 "{{ModId}}_FullCanteen": {
                     "Name": "Full Canteen",
-                    "DisplayName": "Full Canteen",
-                    "Description": "Purified Water, ready to drink. It's a life saver in the desert!",
+                    "DisplayName": "{{i18n: FullCanteen.name}}",
+                    "Description": "{{i18n: FullCanteen.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 20,
@@ -75,8 +75,8 @@
                 },
                 "{{ModId}}_HerbalMedicine": {
                     "Name": "Herbal Medicine",
-                    "DisplayName": "Herbal Medicine",
-                    "Description": "A sloppy made set of herbal medicine. It's organic i guess",
+                    "DisplayName": "{{i18n: HerbalMedicine.name}}",
+                    "Description": "{{i18n: HerbalMedicine.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 50,
@@ -86,8 +86,8 @@
                 },
                 "{{ModId}}_IceCube": {
                     "Name": "Ice Cube",
-                    "DisplayName": "Ice Cube",
-                    "Description": "Wait they never melt? How??",
+                    "DisplayName": "{{i18n: IceCube.name}}",
+                    "Description": "{{i18n: IceCube.description}}",
                     "Type": "Crafting",
                     "Category": -8,
                     "Price": 20,
@@ -97,8 +97,8 @@
                 },
                 "{{ModId}}_IceWaterCanteen": {
                     "Name": "Ice Water Canteen",
-                    "DisplayName": "Ice Water Canteen",
-                    "Description": "Cool you down faster with the power of iced water!",
+                    "DisplayName": "{{i18n: IceWaterCanteen.name}}",
+                    "Description": "{{i18n: IceWaterCanteen.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 20,
@@ -109,8 +109,8 @@
                 },
                 "{{ModId}}_MagicHerbalMedicine": {
                     "Name": "Magic Herbal Medicine",
-                    "DisplayName": "Magic Herbal Medicine",
-                    "Description": "Herbal medicine, now infused with jumino magic. Three times as effective!!!",
+                    "DisplayName": "{{i18n: MagicHerbalMedicine.name}}",
+                    "Description": "{{i18n: MagicHerbalMedicine.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 350,
@@ -120,8 +120,8 @@
                 },
                 "{{ModId}}_Painkiller": {
                     "Name": "Painkiller",
-                    "DisplayName": "Painkiller",
-                    "Description": "Kill pain, make you really tired though",
+                    "DisplayName": "{{i18n: Painkiller.name}}",
+                    "Description": "{{i18n: Painkiller.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 100,
@@ -131,8 +131,8 @@
                 },
                 "{{ModId}}_RegularMedkit": {
                     "Name": "Regular Medkit",
-                    "DisplayName": "Regular Medkit",
-                    "Description": "First-aid items packed neatly into this kit. Would be really useful for prolonged adventure",
+                    "DisplayName": "{{i18n: RegularMedkit.name}}",
+                    "Description": "{{i18n: RegularMedkit.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 100,
@@ -142,8 +142,8 @@
                 },
                 "{{ModId}}_TubularBandage": {
                     "Name": "Tubular Bandage",
-                    "DisplayName": "Tubular Bandage",
-                    "Description": "Good for holding blood, not good for moving around though",
+                    "DisplayName": "{{i18n: TubularBandage.name}}",
+                    "Description": "{{i18n: TubularBandage.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 100,
@@ -161,8 +161,8 @@
                 },
                 "{{ModId}}_IceIonizedWaterCanteen": {
                     "Name": "Ice Ionized Water Canteen",
-                    "DisplayName": "Ice Ionized Water Canteen",
-                    "Description": "Ionized water, now with the power of ice. It's like drinking a thunderstorm!",
+                    "DisplayName": "{{i18n: IceIonizedWaterCanteen.name}}",
+                    "Description": "{{i18n: IceIonizedWaterCanteen.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 30,
@@ -173,8 +173,8 @@
                 },
                 "{{ModId}}_IonizedFullCanteen": {
                     "Name": "Ionized Full Canteen",
-                    "DisplayName": "Ionized Full Canteen",
-                    "Description": "Ionized water, now with the power of electricity. It's electrifying!",
+                    "DisplayName": "{{i18n: IonizedFullCanteen.name}}",
+                    "Description": "{{i18n: IonizedFullCanteen.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 30,
@@ -185,8 +185,8 @@
                 },
                 "{{ModId}}_JojaSportDrink": {
                     "Name": "Joja Sport Drink",
-                    "DisplayName": "Joja Sport Drink",
-                    "Description": "A bottle of Joja's sport drink. Energize yourself like never before!",
+                    "DisplayName": "{{i18n: JojaSportDrink.name}}",
+                    "Description": "{{i18n: JojaSportDrink.description}}",
                     "Type": "Basic",
                     "Category": -26,
                     "Price": 30,
@@ -197,8 +197,8 @@
                 },
                 "{{ModId}}_SpoiledFood": {
                     "Name": "Spoiled Food",
-                    "DisplayName": "Spoiled Food",
-                    "Description": "This food has gone bad. Nobody wants to eat this.",
+                    "DisplayName": "{{i18n: SpoiledFood.name}}",
+                    "Description": "{{i18n: SpoiledFood.description}}",
                     "Type": "Basic",
                     "Category": -20,
                     "Price": 1,
@@ -214,128 +214,128 @@
             "Entries": {
                 "{{ModId}}_AirConditioner": {
                     "Name": "Air Conditioner",
-                    "DisplayName": "Air Conditioner",
-                    "Description": "Not sure if these things is that effective, and i wonder where those hoses connect to",
+                    "DisplayName": "{{i18n: AirConditioner.name}}",
+                    "Description": "{{i18n: AirConditioner.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/AirConditioner",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_AirCooler": {
                     "Name": "Air Cooler",
-                    "DisplayName": "Air Cooler",
-                    "Description": "Now cool you down with water mist, also may make you dam in the process but who care lol",
+                    "DisplayName": "{{i18n: AirCooler.name}}",
+                    "Description": "{{i18n: AirCooler.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/AirCooler",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_Fan": {
                     "Name": "Fan",
-                    "DisplayName": "Fan",
-                    "Description": "Cool you down in hot summer days",
+                    "DisplayName": "{{i18n: Fan.name}}",
+                    "Description": "{{i18n: Fan.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/Fan",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_GroundwaterCollector": {
                     "Name": "Groundwater Collector",
-                    "DisplayName": "Groundwater Collector",
-                    "Description": "Diamond drill down to the ground. Fresh water ready for ya!",
+                    "DisplayName": "{{i18n: GroundwaterCollector.name}}",
+                    "Description": "{{i18n: GroundwaterCollector.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/GroundwaterCollector",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_IceMachine": {
                     "Name": "Ice Machine",
-                    "DisplayName": "Ice Machine",
-                    "Description": "Make ice from frozen tear. Fancy.",
+                    "DisplayName": "{{i18n: IceMachine.name}}",
+                    "Description": "{{i18n: IceMachine.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/IceMachine",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_MagicalMedicineStove": {
                     "Name": "Magical Medicine Stove",
-                    "DisplayName": "Magical Medicine Stove",
-                    "Description": "Junimo included! infuse your herbal medicine with magic",
+                    "DisplayName": "{{i18n: MagicalMedicineStove.name}}",
+                    "Description": "{{i18n: MagicalMedicineStove.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/MagicalMedicineStove",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_MedicineWorktable": {
                     "Name": "Medicine Worktable",
-                    "DisplayName": "Medicine Worktable",
-                    "Description": "It got a small herbal stove, chopping board and a drying rack for your medicine making need",
+                    "DisplayName": "{{i18n: MedicineWorktable.name}}",
+                    "Description": "{{i18n: MedicineWorktable.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/MedicineWorktable",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_PassiveCooler": {
                     "Name": "Passive Cooler",
-                    "DisplayName": "Passive Cooler",
-                    "Description": "You are supposed to put wet wood in but who is looking anyway",
+                    "DisplayName": "{{i18n: PassiveCooler.name}}",
+                    "Description": "{{i18n: PassiveCooler.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/PassiveCooler",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_PortableHeater": {
                     "Name": "Portable Heater",
-                    "DisplayName": "Portable Heater",
-                    "Description": "Better heating on the go with electricity my friend",
+                    "DisplayName": "{{i18n: PortableHeater.name}}",
+                    "Description": "{{i18n: PortableHeater.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/PortableHeater",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_PrimitiveWaterFilter": {
                     "Name": "Primitive Water Filter",
-                    "DisplayName": "Primitive Water Filter",
-                    "Description": "Filter your dirty water with active carbon. Science!!!",
+                    "DisplayName": "{{i18n: PrimitiveWaterFilter.name}}",
+                    "Description": "{{i18n: PrimitiveWaterFilter.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/PrimitiveWaterFilter",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_RainCollector": {
                     "Name": "Rain Collector",
-                    "DisplayName": "Rain Collector",
-                    "Description": "Make water, in rainy day only for obvious reason",
+                    "DisplayName": "{{i18n: RainCollector.name}}",
+                    "Description": "{{i18n: RainCollector.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/RainCollector",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_TallAirConditioner": {
                     "Name": "Tall Air Conditioner",
-                    "DisplayName": "Tall Air Conditioner",
-                    "Description": "Taller, better, look good in your house as well",
+                    "DisplayName": "{{i18n: TallAirConditioner.name}}",
+                    "Description": "{{i18n: TallAirConditioner.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/TallAirConditioner",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_IonizingMachine": {
                     "Name": "Ionizing Machine",
-                    "DisplayName": "Ionizing Machine",
-                    "Description": "Ionize your water, take the lighting to your bottle!",
+                    "DisplayName": "{{i18n: IonizingMachine.name}}",
+                    "Description": "{{i18n: IonizingMachine.description}}",
                     "Price": 1,
                     "Texture": "Mods/{{ModId}}/IonizingMachine",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_Cooler": {
                     "Name": "Portable Cooler",
-                    "DisplayName": "Portable Cooler",
-                    "Description": "A small insulated box that slows food spoilage. Extends freshness by 50%.",
+                    "DisplayName": "{{i18n: Cooler.name}}",
+                    "Description": "{{i18n: Cooler.description}}",
                     "Price": 500,
                     "Texture": "Mods/{{ModId}}/Cooler",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_MiniFridge": {
                     "Name": "Mini Fridge",
-                    "DisplayName": "Mini Fridge",
-                    "Description": "A compact refrigerator that keeps food fresh. Doubles food freshness time.",
+                    "DisplayName": "{{i18n: MiniFridge.name}}",
+                    "Description": "{{i18n: MiniFridge.description}}",
                     "Price": 2000,
                     "Texture": "Mods/{{ModId}}/MiniFridge",
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_Freezer": {
                     "Name": "Chest Freezer",
-                    "DisplayName": "Chest Freezer",
-                    "Description": "A powerful freezer that significantly extends food life. Increases freshness by 250%.",
+                    "DisplayName": "{{i18n: Freezer.name}}",
+                    "Description": "{{i18n: Freezer.description}}",
                     "Price": 5000,
                     "Texture": "Mods/{{ModId}}/ChestFreezer",
                     "SpriteIndex": 0

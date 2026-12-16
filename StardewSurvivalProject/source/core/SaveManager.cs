@@ -60,7 +60,7 @@ namespace StardewSurvivalProject.source.core
                 saveData.ItemIdMigrated = true;
                 SaveData(saveData);
                 
-                Game1.addHUDMessage(new HUDMessage($"Stardew Survival Project: Migrated {migratedCount} items to new format", HUDMessage.achievement_type));
+                Game1.addHUDMessage(new HUDMessage(StardewSurvivalProject.source.utils.I18n.Get("hud.migrated", new { count = migratedCount }), HUDMessage.achievement_type));
             }
 
             return saveData;

@@ -275,7 +275,7 @@ namespace StardewSurvivalProject.source.systems
 
             if (totalSpoiled > 0)
             {
-                Game1.addHUDMessage(new HUDMessage($"{totalSpoiled} food item{(totalSpoiled > 1 ? "s" : "")} spoiled in your backpack!", HUDMessage.error_type));
+                Game1.addHUDMessage(new HUDMessage(totalSpoiled > 1 ? StardewSurvivalProject.source.utils.I18n.Get("hud.spoiled.many", new { count = totalSpoiled }) : StardewSurvivalProject.source.utils.I18n.Get("hud.spoiled.one"), HUDMessage.error_type));
                 LogHelper.Info($"{totalSpoiled} food items spoiled in player inventory");
             }
         }
