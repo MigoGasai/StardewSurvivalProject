@@ -23,9 +23,13 @@ if [ ! -f "$GAME/MonoGame.Framework.dll" ]; then
   cd mg
   dotnet add package MonoGame.Framework.DesktopGL --version 3.8.2.1105
   dotnet restore
-  MG="$(find "$HOME/.nuget/packages" -iname MonoGame.Framework.dll 2>/dev/null | grep -i '3.8.2.1105/lib/net6.0' | head -1)"
-  echo "MonoGame encontrado em: $MG"
-  [ -n "$MG" ] || { echo "ERRO: MonoGame.Framework.dll nao encontrado no cache do NuGet"; exit 1; }
+  MG="$(find "$HOME/.nuget/packages/monogame.framework.desktopgl/3.8.2.1105" -iname MonoGame.Framework.dll 2>/dev/null | head -1 || true)"
+  echo "MonoGame encontrado em: ${MG:-nada}"
+  if [ -z "$MG" ]; then
+    echo "ERRO: MonoGame.Framework.dll nao encontrado. Conteudo do pacote:"
+    find "$HOME/.nuget/packages/monogame.framework.desktopgl" -name '*.dll' 2>&1 | head -20
+    exit 1
+  fi
   cp "$MG" "$GAME/"
 fi
 
