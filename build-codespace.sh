@@ -35,5 +35,7 @@ fi
 
 echo "== Compilando o mod"
 cd "$ROOT/StardewSurvivalProject"
-dotnet build -c Release -p:TargetFramework=net8.0 -p:GamePath="$GAME" -p:EnableModDeploy=false -p:EnableModZip=true
+rm -rf obj bin
+dotnet restore -p:TargetFramework=net8.0 -p:GamePath="$GAME"
+dotnet build --no-restore -c Release -p:TargetFramework=net8.0 -p:GamePath="$GAME" -p:EnableModDeploy=false -p:EnableModZip=true
 echo; echo "Pronto. Procure o .zip em:"; find "$ROOT/StardewSurvivalProject/bin" -name '*.zip'
