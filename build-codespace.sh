@@ -19,9 +19,9 @@ fi
 echo "== MonoGame (NuGet)"
 if [ ! -f "$GAME/MonoGame.Framework.dll" ]; then
   mkdir -p "$HOME/mg" && cd "$HOME/mg"
-  [ -d mg ] || dotnet new classlib -n mg -f net6.0 >/dev/null
+  [ -d mg ] || dotnet new classlib -n mg >/dev/null
   cd mg && dotnet add package MonoGame.Framework.DesktopGL --version 3.8.2.1105 >/dev/null && dotnet build -c Release >/dev/null
-  cp bin/Release/net6.0/MonoGame.Framework.dll "$GAME/"
+  cp "$(find bin -name MonoGame.Framework.dll | head -1)" "$GAME/"
 fi
 
 echo "== Compilando o mod"
