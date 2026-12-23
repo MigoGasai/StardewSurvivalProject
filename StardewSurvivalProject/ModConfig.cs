@@ -125,6 +125,7 @@ namespace StardewSurvivalProject
         public double AdditionalPercentageStaminaDrainOnFever { get; set; } = 200;
         public double StomachacheHungerPercentageDrainPerSecond { get; set; } = 1;
         public double PercentageChanceGettingStomachache { get; set; } = 3;
+        public int HealthDrainOnStomachachePerSecond { get; set; } = 1;
         public int HealthDrainOnBurnPerSecond { get; set; } = 3;
         public int HealthDrainOnFrostbitePerSecond { get; set; } = 3;
 

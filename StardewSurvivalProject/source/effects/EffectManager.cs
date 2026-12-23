@@ -126,7 +126,11 @@ namespace StardewSurvivalProject.source.effects
                 description: "effect.stomachache.description",
                 iconTexture: effectIcons.GetValueSafe("Stomachache"),
                 isDebuff: true,
-                duration: 10_000
+                duration: 10_000,
+                effects: new BuffEffects
+                {
+                    Speed = { -1 }
+                }
             ));
 
             // thirst effect, desc: Your throat is dried, it's begging for some liquid

@@ -853,6 +853,13 @@ namespace StardewSurvivalProject.source.api
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
+                optionName: "Health Drain on Stomachache",
+                optionDesc: "How much health player lose every second if they have a stomachache, it never drops below 1 HP (Default: 1, 0 to disable)",
+                optionGet: () => ModConfig.GetInstance().HealthDrainOnStomachachePerSecond,
+                optionSet: value => ModConfig.GetInstance().HealthDrainOnStomachachePerSecond = value
+            );
+            api.RegisterSimpleOption(
+                mod: context.ModManifest,
                 optionName: "Health Drain on Burn",
                 optionDesc: "How much health player lose every second if they are on Burn effect (Default: 3)",
                 optionGet: () => ModConfig.GetInstance().HealthDrainOnBurnPerSecond,

@@ -134,6 +134,15 @@ namespace StardewSurvivalProject.source.core
             {
                 double hungerDrain = -model.Hunger.DEFAULT_VALUE * (ModConfig.GetInstance().StomachacheHungerPercentageDrainPerSecond / 100);
                 playerStats.ApplyHungerDrain(hungerDrain);
+
+                // Stomachache hurts a little, but never kills the player on its own
+                int stomachacheDamage = ModConfig.GetInstance().HealthDrainOnStomachachePerSecond;
+                if (stomachacheDamage > 0 && Game1.player.health > 1)
+                {
+                    Game1.player.health = Math.Max(1, Game1.player.health - stomachacheDamage);
+                    Game1.currentLocation.playSound("ow");
+                    Game1.hitShakeTimer = 100 * stomachacheDamage;
+                }
             }
 
             if (Game1.player.buffs.IsApplied("neroyuki.rlvalley/burn"))
