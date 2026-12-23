@@ -108,7 +108,11 @@ namespace StardewSurvivalProject.source.systems
             if (gameObj.Category != SObject.CookingCategory && gameObj.Category != SObject.artisanGoodsCategory)
             {
                 if (rand.NextDouble() * 100 >= (100 - ModConfig.GetInstance().PercentageChanceGettingStomachache))
+                {
                     effects.EffectManager.applyEffect(effects.EffectManager.stomachacheEffectIndex);
+                    if (StardewSurvivalProject.source.LogHelper.Monitor != null)
+                        StardewSurvivalProject.source.LogHelper.Info($"[health-debug] Stomachache from eating '{gameObj.Name}' (category {gameObj.Category}), health={Game1.player.health}");
+                }
             }
 
             // Handle thirst restoration
