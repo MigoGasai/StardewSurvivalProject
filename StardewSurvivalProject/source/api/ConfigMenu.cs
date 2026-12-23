@@ -12,6 +12,9 @@ namespace StardewSurvivalProject.source.api
             if (api is null)
                 return;
 
+            // re-registering (e.g. after the game language changes) replaces the old menu
+            try { api.UnregisterModConfig(context.ModManifest); } catch { }
+
             // register mod configuration
             api.RegisterModConfig(
                 mod: context.ModManifest,
@@ -22,260 +25,264 @@ namespace StardewSurvivalProject.source.api
             // let players configure your mod in-game (instead of just from the title screen)
             api.SetDefaultIngameOptinValue(context.ModManifest, true);
 
-            api.RegisterParagraph(context.ModManifest, "There are A LOT of options available for this mod. Therefore please read how each option affect the game by hover above said option");
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.thereAreALotOf.text"));
             api.RegisterPageLabel(
                 context.ModManifest,
-                "Toggle Feature",
-                "Options to enable / disable certain mod feature",
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.toggleFeature.name"),
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.toggleFeature.desc"),
                 "Toggle Feature"
             );
             api.RegisterPageLabel(
                 context.ModManifest,
-                "UI Configuration",
-                "Options to adjust how the mod's UI is displayed",
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.uiConfiguration.name"),
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.uiConfiguration.desc"),
                 "UI Configuration"
             );
             api.RegisterPageLabel(
                 context.ModManifest,
-                "Difficulty Setting",
-                "Options to tweak various aspect of the mod's mechanic for a harder or easier experience, some options is fairly advanced",
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.difficultySetting.name"),
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.difficultySetting.desc"),
                 "Difficulty Setting"
             );
             api.StartNewPage(context.ModManifest, "Toggle Feature");
-            api.RegisterParagraph(context.ModManifest, "Options to enable / disable certain mod feature");
+            api.OverridePageDisplayName(context.ModManifest, "Toggle Feature", StardewSurvivalProject.source.utils.I18n.Get("config.page.toggleFeature.name"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.optionsToEnableDisableCertain.text"));
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Passive drain",
-                optionDesc: "Enable hunger and thirst drain overtime - trigger every 10 minutes in-game (Default: Checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.passiveDrain.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.passiveDrain.desc"),
                 optionGet: () => ModConfig.GetInstance().UsePassiveDrain,
                 optionSet: value => ModConfig.GetInstance().UsePassiveDrain = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Drain on running",
-                optionDesc: "Drain hunger and thirst on running (Default: Checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.drainOnRunning.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.drainOnRunning.desc"),
                 optionGet: () => ModConfig.GetInstance().UseOnRunningDrain,
                 optionSet: value => ModConfig.GetInstance().UseOnRunningDrain = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Drain on tools used",
-                optionDesc: "Drain hunger and thirst after using tools - Further adjustment can be made in Difficulty Setting (Default: Checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.drainOnToolsUsed.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.drainOnToolsUsed.desc"),
                 optionGet: () => ModConfig.GetInstance().UseOnToolUseDrain,
                 optionSet: value => ModConfig.GetInstance().UseOnToolUseDrain = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Use Temperature Module",
-                optionDesc: "Enable Environment and Body Temperature mechanic (Default: Checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.useTemperatureModule.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.useTemperatureModule.desc"),
                 optionGet: () => ModConfig.GetInstance().UseTemperatureModule,
                 optionSet: value => ModConfig.GetInstance().UseTemperatureModule = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Disable Item HP Regen.",
-                optionDesc: "Disable HP Regeneration from all in-game item except item from modded and some whitelisted items (Default: Checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.disableItemHpRegen.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.disableItemHpRegen.desc"),
                 optionGet: () => ModConfig.GetInstance().DisableHPHealingOnEatingFood,
                 optionSet: value => ModConfig.GetInstance().DisableHPHealingOnEatingFood = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Overnight drain",
-                optionDesc: "Drain hunger and thirst when sleeping - Equivalent to 4 Hours of passive drain (Default: Checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.overnightDrain.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.overnightDrain.desc"),
                 optionGet: () => ModConfig.GetInstance().UsePassiveDrain,
                 optionSet: value => ModConfig.GetInstance().UsePassiveDrain = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Friendship penalty on not feeding spouse",
-                optionDesc: "Define how much friendship is lost when not feeding your spouse each day, set to 0 to disable this feature entirely (Default: 50)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.friendshipPenaltyOnNotFeeding.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.friendshipPenaltyOnNotFeeding.desc"),
                 optionGet: () => ModConfig.GetInstance().FriendshipPenaltyOnNotFeedingSpouse,
                 optionSet: value => ModConfig.GetInstance().FriendshipPenaltyOnNotFeedingSpouse = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Experimental - Saturation Stat.",
-                optionDesc: "Saturation is scaled with hunger restored to penalize low quality food, also make stomachache more severe",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.experimentalSaturationStat.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.experimentalSaturationStat.desc"),
                 optionGet: () => ModConfig.GetInstance().ScaleHungerRestoredWithTimeFromLastMeal,
                 optionSet: value => ModConfig.GetInstance().ScaleHungerRestoredWithTimeFromLastMeal = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Experimental - Stamina rework",
-                optionDesc: "Stamina will drain at an accelarated pace, but also regen overtime, and you have access to sprinting",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.experimentalStaminaRework.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.experimentalStaminaRework.desc"),
                 optionGet: () => ModConfig.GetInstance().UseStaminaRework,
                 optionSet: value => ModConfig.GetInstance().UseStaminaRework = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Experimental - Sanity Meter",
-                optionDesc: "Hahahaha let's not talk about this one!",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.experimentalSanityMeter.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.experimentalSanityMeter.desc"),
                 optionGet: () => ModConfig.GetInstance().UseSanityModule,
                 optionSet: value => ModConfig.GetInstance().UseSanityModule = value
             );
 			api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Experimental - Food Spoilage",
-                optionDesc: "When enabled, food items will spoil after a number of days and turn into Spoiled Food (Default: Checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.experimentalFoodSpoilage.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.experimentalFoodSpoilage.desc"),
                 optionGet: () => ModConfig.GetInstance().UseFoodSpoilage,
                 optionSet: value => ModConfig.GetInstance().UseFoodSpoilage = value
             );
 
             api.StartNewPage(context.ModManifest, "UI Configuration");
-            api.RegisterParagraph(context.ModManifest, "Options to adjust how the mod's UI is displayed");
+            api.OverridePageDisplayName(context.ModManifest, "UI Configuration", StardewSurvivalProject.source.utils.I18n.Get("config.page.uiConfiguration.name"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.optionsToAdjustHowThe.text"));
 
             api.RegisterChoiceOption(
                 mod: context.ModManifest,
-                optionName: "Re-texture Preset",
-                optionDesc: "Change UI Texture of the mod to fit better with popular re-texture mods (Default: Auto - Auto-detect re-texture mods in the game and pick the appropriate preset) - Save and restart the game to apply this change",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.reTexturePreset.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.reTexturePreset.desc"),
                 optionGet: () => ModConfig.GetInstance().RetexturePreset,
                 optionSet: value => ModConfig.GetInstance().RetexturePreset = value,
                 choices: new string[] { "auto", "default", "vintage2", "overgrown", "earthy", "legacy", "alternative"}
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "UI Offset (X-axis)",
-                optionDesc: "Offset of the mod vitality UI by X-axis (Default: 10)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.uiOffsetXAxis.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.uiOffsetXAxis.desc"),
                 optionGet: () => ModConfig.GetInstance().UIOffsetX,
                 optionSet: value => ModConfig.GetInstance().UIOffsetX = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "UI Offset (Y-axis)",
-                optionDesc: "Offset of the mod vitality UI by Y-axis (Default: 10)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.uiOffsetYAxis.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.uiOffsetYAxis.desc"),
                 optionGet: () => ModConfig.GetInstance().UIOffsetY,
                 optionSet: value => ModConfig.GetInstance().UIOffsetY = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "UI Scale",
-                optionDesc: "Scale of the mod vitality UI (Default: 4.0)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.uiScale.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.uiScale.desc"),
                 optionGet: () => ModConfig.GetInstance().UIScale,
                 optionSet: value => ModConfig.GetInstance().UIScale = value
             );
             api.RegisterChoiceOption(
                 mod: context.ModManifest,
-                optionName: "Temperature Unit",
-                optionDesc: "Change the temperature Unit (Default: Celcius)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.temperatureUnit.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.temperatureUnit.desc"),
                 optionGet: () => ModConfig.GetInstance().TemperatureUnit,
                 optionSet: value => ModConfig.GetInstance().TemperatureUnit = value,
                 choices: new string[] { "Celcius", "Kelvin", "Fahrenheit" }
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Env. Temperature Lower Bound",
-                optionDesc: "Lowest Temperature value in the environment temperature bar (Default: -10C)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.envTemperatureLowerBound.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.envTemperatureLowerBound.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().EnvironmentTemperatureDisplayLowerBound,
                 optionSet: value => ModConfig.GetInstance().EnvironmentTemperatureDisplayLowerBound = (double)value
             ) ;
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Env. Temperature Higher Bound",
-                optionDesc: "Highest Temperature value in the environment temperature bar (Default: 50C)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.envTemperatureHigherBound.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.envTemperatureHigherBound.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().EnvironmentTemperatureDisplayHigherBound,
                 optionSet: value => ModConfig.GetInstance().EnvironmentTemperatureDisplayHigherBound = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Body Temperature Lower Bound",
-                optionDesc: "Lowest Temperature value in the body temperature bar (Default: 28C)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.bodyTemperatureLowerBound.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.bodyTemperatureLowerBound.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().BodyTemperatureDisplayLowerBound,
                 optionSet: value => ModConfig.GetInstance().BodyTemperatureDisplayLowerBound = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Body Temperature Higher Bound",
-                optionDesc: "Lowest Temperature value in the body temperature bar (Default: 45C)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.bodyTemperatureHigherBound.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.bodyTemperatureHigherBound.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().BodyTemperatureDisplayHigherBound,
                 optionSet: value => ModConfig.GetInstance().BodyTemperatureDisplayHigherBound = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Disable Hover Info",
-                optionDesc: "Disable All Mod-related info when hover on items. Not recommended (Default: Unchecked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.disableHoverInfo.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.disableHoverInfo.desc"),
                 optionGet: () => ModConfig.GetInstance().DisableModItemInfo,
                 optionSet: value => ModConfig.GetInstance().DisableModItemInfo = value
             );
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Overlay Comfortable Temperature",
-                optionDesc: "Player can see the comfortable temperature range in the environment temperature meter (Default: Checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.overlayComfortableTemperature.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.overlayComfortableTemperature.desc"),
                 optionGet: () => ModConfig.GetInstance().IndicateComfortableTemperatureRange,
                 optionSet: value => ModConfig.GetInstance().IndicateComfortableTemperatureRange = value
             );
 
 
             api.StartNewPage(context.ModManifest, "Difficulty Setting");
-            api.RegisterParagraph(context.ModManifest, "Options to tweak various aspect of the mod's mechanic for a harder or easier experience, some options is fairly advanced");
+            api.OverridePageDisplayName(context.ModManifest, "Difficulty Setting", StardewSurvivalProject.source.utils.I18n.Get("config.page.difficultySetting.name"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.optionsToTweakVariousAspect.text"));
 
             api.RegisterPageLabel(
                 context.ModManifest,
-                "Thirst and Hunger",
-                "Options for Thirst and Hunger mechanic",
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.thirstAndHunger.name"),
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.thirstAndHunger.desc"),
                 "Thirst and Hunger"
             );
             api.RegisterPageLabel(
                 context.ModManifest,
-                "Environmental Temperature",
-                "Options to tweak how environmental temperature is calculated",
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.environmentalTemperature.name"),
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.environmentalTemperature.desc"),
                 "Environmental Temperature"
             );
             api.RegisterPageLabel(
                 context.ModManifest,
-                "Body Temperature",
-                "Options to tweak how body temperature is calculated",
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.bodyTemperature.name"),
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.bodyTemperature.desc"),
                 "Body Temperature"
             );
             api.RegisterPageLabel(
                 context.ModManifest,
-                "Custom Buff / Debuff",
-                "Options for mod's custom buff and debuff conditions and mechanics",
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.customBuffDebuff.name"),
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.customBuffDebuff.desc"),
                 "Custom Buff / Debuff"
             );
             api.RegisterPageLabel(
                 context.ModManifest,
-                "Stamina / HP Rework",
-                "Options for mod's stamina and HP rework",
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.staminaHpRework.name"),
+                StardewSurvivalProject.source.utils.I18n.Get("config.page.staminaHpRework.desc"),
                 "Stamina / HP Rework"
             );
 			api.RegisterPageLabel(
-				context.ModManifest,
-				"Food Spoilage",
-				"Options to tweak how food spoilage system works",
-				"Food Spoilage"
+			    context.ModManifest,
+			    StardewSurvivalProject.source.utils.I18n.Get("config.page.foodSpoilage.name"),
+			    StardewSurvivalProject.source.utils.I18n.Get("config.page.foodSpoilage.desc"),
+			    "Food Spoilage"
 			);
 			api.RegisterPageLabel(
-				context.ModManifest,
-				"Sanity / Mood",
-				"Options to tweak how sanity / mood system works",
-				"Sanity / Mood"
+			    context.ModManifest,
+			    StardewSurvivalProject.source.utils.I18n.Get("config.page.sanityMood.name"),
+			    StardewSurvivalProject.source.utils.I18n.Get("config.page.sanityMood.desc"),
+			    "Sanity / Mood"
 			);
 
             api.StartNewPage(context.ModManifest, "Thirst and Hunger");
-            api.RegisterParagraph(context.ModManifest, "Options for Thirst and Hunger mechanic");
-            api.RegisterLabel(context.ModManifest, "Hunger / Thirst Capacity", "This section decide how much hunger or thirst player possesed as well as conditions for some buffs and debuffs");
+            api.OverridePageDisplayName(context.ModManifest, "Thirst and Hunger", StardewSurvivalProject.source.utils.I18n.Get("config.page.thirstAndHunger.name"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.optionsForThirstAndHunger.text"));
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.hungerThirstCapacity.name"), StardewSurvivalProject.source.utils.I18n.Get("config.hungerThirstCapacity.desc"));
             //Capacity
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Max Hunger",
-                optionDesc: "Maximum capacity for hunger (Default: 100)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.maxHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.maxHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MaxHunger,
                 optionSet: value => ModConfig.GetInstance().MaxHunger = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Max Thirst",
-                optionDesc: "Maximum capacity for thirst (Default: 100)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.maxThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.maxThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MaxThirst,
                 optionSet: value => ModConfig.GetInstance().MaxThirst = (double)value
             );
             //Hunger / Thirst debuff
             api.RegisterClampedOption(
                 mod: context.ModManifest,
-                optionName: "% threshold for Hunger",
-                optionDesc: "Hunger effect will be applied if Hunger value drop below this threshold (Default: 25, Effect is disabled if value below 0)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.thresholdForHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.thresholdForHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().HungerEffectPercentageThreshold,
                 optionSet: value => ModConfig.GetInstance().HungerEffectPercentageThreshold = (double)value,
                 min: -1f,
@@ -284,8 +291,8 @@ namespace StardewSurvivalProject.source.api
             );
             api.RegisterClampedOption(
                 mod: context.ModManifest,
-                optionName: "% threshold for Thirst",
-                optionDesc: "Thirst effect will be applied if Thirst value drop below this threshold (Default: 25, Effect is disabled if value below 0)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.thresholdForThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.thresholdForThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().ThirstEffectPercentageThreshold,
                 optionSet: value => ModConfig.GetInstance().ThirstEffectPercentageThreshold = (double)value,
                 min: -1f,
@@ -295,8 +302,8 @@ namespace StardewSurvivalProject.source.api
             //Well Fed Buff
             api.RegisterClampedOption(
                 mod: context.ModManifest,
-                optionName: "% Hunger threshold for Well Fed",
-                optionDesc: "Well Fed effect will be applied if Hunger value exceed this threshold, as well as Thirst value decided below (Default: 25, Effect is disabled if value above 100)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.hungerThresholdForWellFed.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.hungerThresholdForWellFed.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().HungerWellFedEffectPercentageThreshold,
                 optionSet: value => ModConfig.GetInstance().HungerWellFedEffectPercentageThreshold = (double)value,
                 min: 0f,
@@ -305,8 +312,8 @@ namespace StardewSurvivalProject.source.api
             );
             api.RegisterClampedOption(
                 mod: context.ModManifest,
-                optionName: "% Thirst threshold for Well Fed",
-                optionDesc: "Well Fed effect will be applied if Thirst value exceed this threshold, as well as Hunger value decided above (Default: 25, Effect is disabled if value above 100)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.thirstThresholdForWellFed.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.thirstThresholdForWellFed.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().ThirstWellFedEffectPercentageThreshold,
                 optionSet: value => ModConfig.GetInstance().ThirstWellFedEffectPercentageThreshold = (double)value,
                 min: 0f,
@@ -315,101 +322,101 @@ namespace StardewSurvivalProject.source.api
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Health Loss on Dehydration",
-                optionDesc: "Health value loss in place of hydration value consumption if Dehydration is in effect (Default: 10)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.healthLossOnDehydration.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.healthLossOnDehydration.desc"),
                 optionGet: () => ModConfig.GetInstance().HealthPenaltyOnDehydration,
                 optionSet: value => ModConfig.GetInstance().HealthPenaltyOnDehydration = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Energy Loss on Dehydration",
-                optionDesc: "Energy value loss in place of hunger value consumption if Starvation is in effect (Default: 10)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.energyLossOnDehydration.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.energyLossOnDehydration.desc"),
                 optionGet: () => ModConfig.GetInstance().StaminaPenaltyOnStarvation,
                 optionSet: value => ModConfig.GetInstance().StaminaPenaltyOnStarvation = value
             );
             //Foods and Drinks 
-            api.RegisterLabel(context.ModManifest, "Foods / Drinks Setting", "This section decide how foods and drinks effect Hunger and Thirst stat");
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.foodsDrinksSetting.name"), StardewSurvivalProject.source.utils.I18n.Get("config.foodsDrinksSetting.desc"));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Hydration on Env. Drinking",
-                optionDesc: "Hydration value restored for player by drinking river, lake water or water from watering can (Default: 5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.hydrationOnEnvDrinking.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.hydrationOnEnvDrinking.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().HydrationGainOnEnvironmentWaterDrinking,
                 optionSet: value => ModConfig.GetInstance().HydrationGainOnEnvironmentWaterDrinking = (double)value
             );
             api.RegisterChoiceOption(
                 mod: context.ModManifest,
-                optionName: "Environment Hydration Mode",
-                optionDesc: "Change how to drink water from water tile and watering can (default = right click, strict = <secondary layer button> + right click, disable = no trigger)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.environmentHydrationMode.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.environmentHydrationMode.desc"),
                 optionGet: () => ModConfig.GetInstance().EnvironmentHydrationMode,
                 optionSet: value => ModConfig.GetInstance().EnvironmentHydrationMode = value,
                 choices: new string[] { "default", "strict", "disable" }
             );
             api.AddKeybind(
                 mod: context.ModManifest,
-                name: () => "Secondary Layer Button",
-                tooltip: () => "Keybind to enable secondary layer action",
+                name: () => StardewSurvivalProject.source.utils.I18n.Get("config.secondaryLayerButton.name"),
+                tooltip: () => StardewSurvivalProject.source.utils.I18n.Get("config.secondaryLayerButton.desc"),
                 getValue: () => ModConfig.GetInstance().SecondaryLayerButton,
                 setValue: value => ModConfig.GetInstance().SecondaryLayerButton = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Hydration on Item Drinking",
-                optionDesc: "Default hydration value restored for player by drinking any items, items with custom hydration value also scale with this (Default: 10)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.hydrationOnItemDrinking.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.hydrationOnItemDrinking.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().DefaultHydrationGainOnDrinkableItems,
                 optionSet: value => ModConfig.GetInstance().DefaultHydrationGainOnDrinkableItems = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Hunger Multiplier",
-                optionDesc: "Multiplier value to decide hunger restore value from item's edibility (Default: 1)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.hungerMultiplier.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.hungerMultiplier.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().HungerGainMultiplierFromItemEdibility,
                 optionSet: value => ModConfig.GetInstance().HungerGainMultiplierFromItemEdibility = (double)value
             );
-            api.RegisterLabel(context.ModManifest, "Drain overtime", "This section decide how much hunger or thirst is consume overtime");
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.drainOvertime.name"), StardewSurvivalProject.source.utils.I18n.Get("config.drainOvertime.desc"));
             //Passive
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Passive - Hunger",
-                optionDesc: "Hunger drain happen each 10-minute in-game time (Default: 0.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.passiveHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.passiveHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().PassiveHungerDrainRate,
                 optionSet: value => ModConfig.GetInstance().PassiveHungerDrainRate = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Passive - Thirst",
-                optionDesc: "Thirst drain happen each 10-minute in-game time (Default: 0.3)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.passiveThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.passiveThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().PassiveThirstDrainRate,
                 optionSet: value => ModConfig.GetInstance().PassiveThirstDrainRate = (double)value
             );
             //Running
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Running - Hunger",
-                optionDesc: "Hunger drain happen each tick if running - there are 60 ticks in 1 second (Default: 0.001)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.runningHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.runningHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().RunningHungerDrainRate,
                 optionSet: value => ModConfig.GetInstance().RunningHungerDrainRate = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Running - Thirst",
-                optionDesc: "Thirst drain happen each tick if running - there are 60 ticks in 1 second (Default: 0.002)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.runningThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.runningThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().RunningThirstDrainRate,
                 optionSet: value => ModConfig.GetInstance().RunningThirstDrainRate = (double)value
             );
-            api.RegisterLabel(context.ModManifest, "Drain on tools used", "This section decide how much hunger or thirst is consume on one tool usage");
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.drainOnToolsUsed.name"), StardewSurvivalProject.source.utils.I18n.Get("config.drainOnToolsUsed.desc2"));
             //Axe
             //api.RegisterImage(context.ModManifest, "TileSheets\\tools", new Rectangle(80, 160, 16, 16));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Axe - Hunger",
-                optionDesc: "Hunger drain each time the axe is used (Default: 0.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.axeHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.axeHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().AxeHungerDrain,
                 optionSet: value => ModConfig.GetInstance().AxeHungerDrain = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Axe - Thirst",
-                optionDesc: "Thirst drain each time the axe is used (Default: 0.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.axeThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.axeThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().AxeThirstDrain,
                 optionSet: value => ModConfig.GetInstance().AxeThirstDrain = (double)value
             );
@@ -417,15 +424,15 @@ namespace StardewSurvivalProject.source.api
             //api.RegisterImage(context.ModManifest, "TileSheets\\tools", new Rectangle(80, 96, 16, 16));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Pickaxe - Hunger",
-                optionDesc: "Hunger drain each time the pickaxe is used (Default: 0.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.pickaxeHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.pickaxeHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().PickaxeHungerDrain,
                 optionSet: value => ModConfig.GetInstance().PickaxeHungerDrain = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Pickaxe - Thirst",
-                optionDesc: "Thirst drain each time the pickaxe is used (Default: 0.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.pickaxeThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.pickaxeThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().PickaxeThirstDrain,
                 optionSet: value => ModConfig.GetInstance().PickaxeThirstDrain = (double)value
             );
@@ -433,15 +440,15 @@ namespace StardewSurvivalProject.source.api
             //api.RegisterImage(context.ModManifest, "TileSheets\\tools", new Rectangle(80, 32, 16, 16));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Hoe - Hunger",
-                optionDesc: "Hunger drain each time the hoe is used (Default: 0.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.hoeHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.hoeHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().HoeHungerDrain,
                 optionSet: value => ModConfig.GetInstance().HoeHungerDrain = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Hoe - Thirst",
-                optionDesc: "Thirst drain each time the hoe is used (Default: 0.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.hoeThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.hoeThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().HoeThirstDrain,
                 optionSet: value => ModConfig.GetInstance().HoeThirstDrain = (double)value
             );
@@ -449,15 +456,15 @@ namespace StardewSurvivalProject.source.api
             //api.RegisterImage(context.ModManifest, "TileSheets\\weapons", new Rectangle(16, 0, 16, 16));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Melee Weapons - Hunger",
-                optionDesc: "Hunger drain each time a melee weapon is used (Default: 0.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.meleeWeaponsHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.meleeWeaponsHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MeleeWeaponHungerDrain,
                 optionSet: value => ModConfig.GetInstance().MeleeWeaponHungerDrain = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Melee Weapons - Thirst",
-                optionDesc: "Thirst drain each time a melee weapon is used (Default: 0.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.meleeWeaponsThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.meleeWeaponsThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MeleeWeaponThirstDrain,
                 optionSet: value => ModConfig.GetInstance().MeleeWeaponThirstDrain = (double)value
             );
@@ -465,15 +472,15 @@ namespace StardewSurvivalProject.source.api
             //api.RegisterImage(context.ModManifest, "TileSheets\\weapons", new Rectangle(16, 64, 16, 16));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Slingshot - Hunger",
-                optionDesc: "Hunger drain each time a slingshot is used (Default: 0.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.slingshotHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.slingshotHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().SlingshotHungerDrain,
                 optionSet: value => ModConfig.GetInstance().SlingshotHungerDrain = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Slingshot - Thirst",
-                optionDesc: "Thirst drain each time a slingshot is used (Default: 0.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.slingshotThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.slingshotThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().SlingshotThirstDrain,
                 optionSet: value => ModConfig.GetInstance().SlingshotThirstDrain = (double)value
             );
@@ -481,15 +488,15 @@ namespace StardewSurvivalProject.source.api
             //api.RegisterImage(context.ModManifest, "TileSheets\\tools", new Rectangle(32, 224, 16, 16));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Watering can - Hunger",
-                optionDesc: "Hunger drain each time the watering can is used (Default: 0.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.wateringCanHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.wateringCanHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().WateringCanHungerDrain,
                 optionSet: value => ModConfig.GetInstance().WateringCanHungerDrain = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Watering can - Thirst",
-                optionDesc: "Thirst drain each time a watering can is used (Default: 0.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.wateringCanThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.wateringCanThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().WateringCanThirstDrain,
                 optionSet: value => ModConfig.GetInstance().WateringCanThirstDrain = (double)value
             );
@@ -497,15 +504,15 @@ namespace StardewSurvivalProject.source.api
             //api.RegisterImage(context.ModManifest, "TileSheets\\tools", new Rectangle(128, 0, 16, 16));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Fishing pole - Hunger",
-                optionDesc: "Hunger drain each time a fishing pole is used (Default: 2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.fishingPoleHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.fishingPoleHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().FishingPoleHungerDrain,
                 optionSet: value => ModConfig.GetInstance().FishingPoleHungerDrain = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Fishing pole - Thirst",
-                optionDesc: "Thirst drain each time a fishing pole is used (Default: 0.6)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.fishingPoleThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.fishingPoleThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().FishingPoleThirstDrain,
                 optionSet: value => ModConfig.GetInstance().FishingPoleThirstDrain = (double)value
             );
@@ -513,15 +520,15 @@ namespace StardewSurvivalProject.source.api
             //api.RegisterImage(context.ModManifest, "TileSheets\\tools", new Rectangle(96, 0, 16, 16));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Milk pail - Hunger",
-                optionDesc: "Hunger drain each time the milk pail is used (Default: 0.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.milkPailHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.milkPailHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MilkPailHungerDrain,
                 optionSet: value => ModConfig.GetInstance().MilkPailHungerDrain = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Milk pail - Thirst",
-                optionDesc: "Thirst drain each time the milk pail is used (Default: 0.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.milkPailThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.milkPailThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MilkPailThirstDrain,
                 optionSet: value => ModConfig.GetInstance().MilkPailThirstDrain = (double)value
             );
@@ -529,34 +536,35 @@ namespace StardewSurvivalProject.source.api
             //api.RegisterImage(context.ModManifest, "TileSheets\\tools", new Rectangle(112, 0, 16, 16));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Shear - Hunger",
-                optionDesc: "Hunger drain each time the shear is used (Default: 0.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.shearHunger.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.shearHunger.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().ShearHungerDrain,
                 optionSet: value => ModConfig.GetInstance().ShearHungerDrain = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Shear - Thirst",
-                optionDesc: "Thirst drain each time the shear is used (Default: 0.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.shearThirst.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.shearThirst.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().ShearThirstDrain,
                 optionSet: value => ModConfig.GetInstance().ShearThirstDrain = (double)value
             );
 
             api.StartNewPage(context.ModManifest, "Environmental Temperature");
-            api.RegisterParagraph(context.ModManifest, "Options to tweak how environmental temperature is calculated");
+            api.OverridePageDisplayName(context.ModManifest, "Environmental Temperature", StardewSurvivalProject.source.utils.I18n.Get("config.page.environmentalTemperature.name"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.optionsToTweakHowEnvironmental.text"));
             ////Environmental Temperature
-            api.RegisterLabel(context.ModManifest, "General Values", "This section contains values use in most temperature calculation");
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.generalValues.name"), StardewSurvivalProject.source.utils.I18n.Get("config.generalValues.desc"));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Enviroment Temperature Base",
-                optionDesc: "Base Temperature used for most calculation (Default: 25)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.enviromentTemperatureBase.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.enviromentTemperatureBase.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().EnvironmentBaseTemperature,
                 optionSet: value => ModConfig.GetInstance().EnvironmentBaseTemperature = (double)value
             );
             api.RegisterClampedOption(
                 mod: context.ModManifest,
-                optionName: "Indoor Temperature Multiplier",
-                optionDesc: "Impact of the building on temperature (Default: 0.9)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.indoorTemperatureMultiplier.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.indoorTemperatureMultiplier.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().IndoorTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().IndoorTemperatureMultiplier = (double)value,
                 min: 0f,
@@ -565,8 +573,8 @@ namespace StardewSurvivalProject.source.api
             );
             api.RegisterClampedOption(
                 mod: context.ModManifest,
-                optionName: "Farm Indoor Temperature Multiplier",
-                optionDesc: "Impact of the farm building on temperature (Default: 0.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.farmIndoorTemperatureMultiplier.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.farmIndoorTemperatureMultiplier.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().FarmIndoorTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().FarmIndoorTemperatureMultiplier = (double)value,
                 min: 0f,
@@ -575,233 +583,235 @@ namespace StardewSurvivalProject.source.api
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Day/Night Cycle Scale",
-                optionDesc: "Default Day/Night Cycle Temperature Difference Scale (Default: 3)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.dayNightCycleScale.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.dayNightCycleScale.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().DefaultDayNightCycleTemperatureDiffScale,
                 optionSet: value => ModConfig.GetInstance().DefaultDayNightCycleTemperatureDiffScale = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Fluctuation Scale",
-                optionDesc: "Default Temperature Fluctuation Scale (Default: 1)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.fluctuationScale.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.fluctuationScale.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().DefaultTemperatureFluctuationScale,
                 optionSet: value => ModConfig.GetInstance().DefaultTemperatureFluctuationScale = (double)value
             );
             ////seasonal multiplier
-            api.RegisterLabel(context.ModManifest, "Seasonal Multiplier", "This section contains values use to modify temperature by season");
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.seasonalMultiplier.name"), StardewSurvivalProject.source.utils.I18n.Get("config.seasonalMultiplier.desc"));
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(406, 441, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Spring",
-                optionDesc: "Spring Temperature Multiplier (Default: 0.9)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.spring.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.spring.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().SpringSeasonTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().SpringSeasonTemperatureMultiplier = (double)value
             );
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(406, 449, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Summer",
-                optionDesc: "Summer Temperature Multiplier (Default: 1.1)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.summer.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.summer.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().SummerSeasonTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().SummerSeasonTemperatureMultiplier = (double)value
             );
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(406, 457, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Fall",
-                optionDesc: "Fall Temperature Multiplier (Default: 0.9)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.fall.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.fall.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().FallSeasonTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().FallSeasonTemperatureMultiplier = (double)value
             );
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(406, 465, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Winter",
-                optionDesc: "Winter Temperature Multiplier (Default: 0.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.winter.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.winter.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().WinterSeasonTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().WinterSeasonTemperatureMultiplier = (double)value
             );
             ////weather multiplier
-            api.RegisterLabel(context.ModManifest, "Weather Multiplier", "This section contains values use to modify temperature by weather");
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.weatherMultiplier.name"), StardewSurvivalProject.source.utils.I18n.Get("config.weatherMultiplier.desc"));
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(341, 421, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Sunny",
-                optionDesc: "Sunny Temperature Multiplier (Default: 1.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.sunny.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.sunny.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().SunnyWeatherTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().SunnyWeatherTemperatureMultiplier = (double)value
             );
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(329, 421, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Festival",
-                optionDesc: "Festival Temperature Multiplier (Default: 1.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.festival.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.festival.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().FestivalWeatherTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().FestivalWeatherTemperatureMultiplier = (double)value
             );
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(317, 421, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Wedding",
-                optionDesc: "Wedding Temperature Multiplier (Default: 1.2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.wedding.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.wedding.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().WeddingWeatherTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().WeddingWeatherTemperatureMultiplier = (double)value
             );
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(377, 421, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Storm",
-                optionDesc: "Storm Temperature Multiplier (Default: 0.8)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.storm.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.storm.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().StormWeatherTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().StormWeatherTemperatureMultiplier = (double)value
             );
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(365, 421, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Rain",
-                optionDesc: "Rain Temperature Multiplier (Default: 0.8)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.rain.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.rain.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().RainWeatherTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().RainWeatherTemperatureMultiplier = (double)value
             );
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(353, 421, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Windy - Spring",
-                optionDesc: "Windy in spring Temperature Multiplier (Default: 0.9)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.windySpring.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.windySpring.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().WindySpringWeatherTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().WindySpringWeatherTemperatureMultiplier = (double)value
             );
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(389, 421, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Windy - Fall",
-                optionDesc: "Windy in fall Temperature Multiplier (Default: 0.9)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.windyFall.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.windyFall.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().WindyFallWeatherTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().WindyFallWeatherTemperatureMultiplier = (double)value
             );
             api.RegisterImage(context.ModManifest, "LooseSprites\\Cursors", new Rectangle(401, 421, 12, 8));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Snow",
-                optionDesc: "Snow Temperature Multiplier (Default: -2.0)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.snow.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.snow.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().SnowWeatherTemperatureMultiplier,
                 optionSet: value => ModConfig.GetInstance().SnowWeatherTemperatureMultiplier = (double)value
             );
 
             ////location setting
-            api.RegisterLabel(context.ModManifest, "Location Settings", "This section contains values use to modify temperature by location");
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.locationSettings.name"), StardewSurvivalProject.source.utils.I18n.Get("config.locationSettings.desc"));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Custom Location Data",
-                optionDesc: "Enable using custom location temperature data for temperature calculation (Default: checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.customLocationData.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.customLocationData.desc"),
                 optionGet: () => ModConfig.GetInstance().UseCustomLocationTemperatureData,
                 optionSet: value => ModConfig.GetInstance().UseCustomLocationTemperatureData = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Default Indoor Modifier",
-                optionDesc: "Enable using default indoor temperature modifier (Default: checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.defaultIndoorModifier.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.defaultIndoorModifier.desc"),
                 optionGet: () => ModConfig.GetInstance().UseDefaultIndoorTemperatureModifier,
                 optionSet: value => ModConfig.GetInstance().UseDefaultIndoorTemperatureModifier = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Default Cave Modifier",
-                optionDesc: "Enable using default cave temperature modifier - support cave level (Default: checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.defaultCaveModifier.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.defaultCaveModifier.desc"),
                 optionGet: () => ModConfig.GetInstance().UseDefaultCaveTemperatureModifier,
                 optionSet: value => ModConfig.GetInstance().UseDefaultCaveTemperatureModifier = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Default Skull Cavern Modifier",
-                optionDesc: "Enable using default skull cavern temperature modifier - support cave level (Default: checked)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.defaultSkullCavernModifier.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.defaultSkullCavernModifier.desc"),
                 optionGet: () => ModConfig.GetInstance().UseDefaultSkullCavernTemperatureModifier,
                 optionSet: value => ModConfig.GetInstance().UseDefaultSkullCavernTemperatureModifier= value
             );
 
             api.StartNewPage(context.ModManifest, "Body Temperature");
-            api.RegisterParagraph(context.ModManifest, "Options to tweak how body temperature is calculated (All value is in Celcius degree)");
-            api.RegisterLabel(context.ModManifest, "Default Values", "This section contains values use to calculate player body temperature");
+            api.OverridePageDisplayName(context.ModManifest, "Body Temperature", StardewSurvivalProject.source.utils.I18n.Get("config.page.bodyTemperature.name"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.optionsToTweakHowBody.text"));
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.defaultValues.name"), StardewSurvivalProject.source.utils.I18n.Get("config.defaultValues.desc"));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Default Body Temp.",
-                optionDesc: "Default player body temperature (Default: 37.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.defaultBodyTemp.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.defaultBodyTemp.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().DefaultBodyTemperature,
                 optionSet: value => ModConfig.GetInstance().DefaultBodyTemperature = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Default Min. Comfort Temp.",
-                optionDesc: "Default minimum comfortable temperature for player, body temperature will drop beyond this point (Default: 16.0)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.defaultMinComfortTemp.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.defaultMinComfortTemp.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().DefaultMinComfortableTemperature,
                 optionSet: value => ModConfig.GetInstance().DefaultMinComfortableTemperature = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Default Max. Comfort Temp.",
-                optionDesc: "Default maximum comfortable temperature for player, body temperature will rise beyond this point (Default: 24.0)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.defaultMaxComfortTemp.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.defaultMaxComfortTemp.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().DefaultMaxComfortableTemperature,
                 optionSet: value => ModConfig.GetInstance().DefaultMaxComfortableTemperature = (double)value
             );
-            api.RegisterLabel(context.ModManifest, "Threshold Values", "This section contains values use to for threshold of various status effect caused by body temperature");
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.thresholdValues.name"), StardewSurvivalProject.source.utils.I18n.Get("config.thresholdValues.desc"));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Hypothermia Threshold",
-                optionDesc: "Player get hypothermia if their body temperature drop beyond this value (Default: 35.0)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.hypothermiaThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.hypothermiaThreshold.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().HypothermiaBodyTempThreshold,
                 optionSet: value => ModConfig.GetInstance().HypothermiaBodyTempThreshold = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Frostbite Threshold",
-                optionDesc: "Player get frostbite if their body temperature drop beyond this value (Default: 30.0)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.frostbiteThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.frostbiteThreshold.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().FrostbiteBodyTempThreshold,
                 optionSet: value => ModConfig.GetInstance().FrostbiteBodyTempThreshold = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Heatstroke Threshold",
-                optionDesc: "Player get heatstroke if their body temperature rise beyond this value (Default: 38.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.heatstrokeThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.heatstrokeThreshold.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().HeatstrokeBodyTempThreshold,
                 optionSet: value => ModConfig.GetInstance().HeatstrokeBodyTempThreshold = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Burn Threshold",
-                optionDesc: "Player get burned if their body temperature rise beyond this value (Default: 41.0)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.burnThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.burnThreshold.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().BurnBodyTempThreshold,
                 optionSet: value => ModConfig.GetInstance().BurnBodyTempThreshold = (double)value
             );
-            api.RegisterLabel(context.ModManifest, "Temperature Change", "[Advanced] This section contains values use to calculate how body temperature change");
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.temperatureChange.name"), StardewSurvivalProject.source.utils.I18n.Get("config.temperatureChange.desc"));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Low Temp. Slope",
-                optionDesc: "Indicate how target body temperature change when environment temperature drop below minimum comfortable temperature (Default: -0.17)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.lowTempSlope.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.lowTempSlope.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().LowTemperatureSlope,
                 optionSet: value => ModConfig.GetInstance().LowTemperatureSlope = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "High Temp. Slope",
-                optionDesc: "Indicate how target body temperature change when environment temperature rise above maximum comfortable temperature (Default: 0.09)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.highTempSlope.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.highTempSlope.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().HighTemperatureSlope,
                 optionSet: value => ModConfig.GetInstance().HighTemperatureSlope = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Temp. Change Easing",
-                optionDesc: "Indicate how fast player body temperature change to environment temperature, the lower the slower, should be between 0 and 1 (Default: 0.5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.tempChangeEasing.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.tempChangeEasing.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().TemperatureChangeEasing,
                 optionSet: value => ModConfig.GetInstance().TemperatureChangeEasing = (double)value
             );
 
             api.StartNewPage(context.ModManifest, "Custom Buff / Debuff");
-            api.RegisterParagraph(context.ModManifest, "Options for mod's custom buff and debuff conditions and mechanics");
-            api.RegisterLabel(context.ModManifest, "Effect Chance", "This section contains values use to calculate chance of certain effect apply to player");
+            api.OverridePageDisplayName(context.ModManifest, "Custom Buff / Debuff", StardewSurvivalProject.source.utils.I18n.Get("config.page.customBuffDebuff.name"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.optionsForModSCustom.text"));
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.effectChance.name"), StardewSurvivalProject.source.utils.I18n.Get("config.effectChance.desc"));
             api.RegisterClampedOption(
                 mod: context.ModManifest,
-                optionName: "% Fever Chance",
-                optionDesc: "Define the chance of player catching a fever each new day (Default: 2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.feverChance.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.feverChance.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().PercentageChanceGettingFever,
                 optionSet: value => ModConfig.GetInstance().PercentageChanceGettingFever = (double)value,
                 min: 0f,
@@ -810,8 +820,8 @@ namespace StardewSurvivalProject.source.api
             );
             api.RegisterClampedOption(
                 mod: context.ModManifest,
-                optionName: "% Fever Additional Chance",
-                optionDesc: "Define the additional chance of player catching a fever each new day by how little stamina they have left at the end of the day (Default: 8)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.feverAdditionalChance.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.feverAdditionalChance.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().AdditionalPercentageChanceGettingFever,
                 optionSet: value => ModConfig.GetInstance().AdditionalPercentageChanceGettingFever = (double)value,
                 min: 0f,
@@ -820,8 +830,8 @@ namespace StardewSurvivalProject.source.api
             );
             api.RegisterClampedOption(
                 mod: context.ModManifest,
-                optionName: "% Stomachache Chance",
-                optionDesc: "Define the additional chance of player haivng a stomachache after eating any non-cooked, non-procduct foods (Default: 3)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.stomachacheChance.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.stomachacheChance.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().PercentageChanceGettingStomachache,
                 optionSet: value => ModConfig.GetInstance().PercentageChanceGettingStomachache = (double)value,
                 min: 0f,
@@ -829,276 +839,279 @@ namespace StardewSurvivalProject.source.api
                 interval: 0.1f
             );
 
-            api.RegisterLabel(context.ModManifest, "Effect Values", "This section contains values use to decide how effects should be applied to player");
+            api.RegisterLabel(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.effectValues.name"), StardewSurvivalProject.source.utils.I18n.Get("config.effectValues.desc"));
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Heatstroke Thirst Drain",
-                optionDesc: "Indicate how much hydration value player loss when they have a heatstroke every second (Default: 0.8)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.heatstrokeThirstDrain.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.heatstrokeThirstDrain.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().HeatstrokeThirstDrainPerSecond,
                 optionSet: value => ModConfig.GetInstance().HeatstrokeThirstDrainPerSecond = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "% Additional Energy Use if Fever",
-                optionDesc: "Define how much more energy spent for actions if player is having a Fever (Default: 200)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.additionalEnergyUseIfFever.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.additionalEnergyUseIfFever.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().AdditionalPercentageStaminaDrainOnFever,
                 optionSet: value => ModConfig.GetInstance().AdditionalPercentageStaminaDrainOnFever = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "% Hunger Drain on Stomachache",
-                optionDesc: "Indicate how much hunger value player loss when they have a stomachache every second (Default: 1)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.hungerDrainOnStomachache.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.hungerDrainOnStomachache.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().StomachacheHungerPercentageDrainPerSecond,
                 optionSet: value => ModConfig.GetInstance().StomachacheHungerPercentageDrainPerSecond = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Health Drain on Stomachache",
-                optionDesc: "How much health player lose every second if they have a stomachache, it never drops below 1 HP (Default: 1, 0 to disable)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.healthDrainOnStomachache.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.healthDrainOnStomachache.desc"),
                 optionGet: () => ModConfig.GetInstance().HealthDrainOnStomachachePerSecond,
                 optionSet: value => ModConfig.GetInstance().HealthDrainOnStomachachePerSecond = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Health Drain on Burn",
-                optionDesc: "How much health player lose every second if they are on Burn effect (Default: 3)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.healthDrainOnBurn.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.healthDrainOnBurn.desc"),
                 optionGet: () => ModConfig.GetInstance().HealthDrainOnBurnPerSecond,
                 optionSet: value => ModConfig.GetInstance().HealthDrainOnBurnPerSecond = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Health Drain on Frostbite",
-                optionDesc: "How much health player lose every second if they are on Frostbite effect (Default: 3)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.healthDrainOnFrostbite.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.healthDrainOnFrostbite.desc"),
                 optionGet: () => ModConfig.GetInstance().HealthDrainOnFrostbitePerSecond,
                 optionSet: value => ModConfig.GetInstance().HealthDrainOnFrostbitePerSecond = value
             );
 
             api.StartNewPage(context.ModManifest, "Stamina / HP Rework");
-            api.RegisterParagraph(context.ModManifest, "Options for mod's stamina rework");
+            api.OverridePageDisplayName(context.ModManifest, "Stamina / HP Rework", StardewSurvivalProject.source.utils.I18n.Get("config.page.staminaHpRework.name"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.optionsForModSStamina.text"));
             api.AddKeybind(
                 mod: context.ModManifest,
-                name: () => "Sprint Button",
-                tooltip: () => "Keybind to sprint - Only available with stamina rework option enabled",
+                name: () => StardewSurvivalProject.source.utils.I18n.Get("config.sprintButton.name"),
+                tooltip: () => StardewSurvivalProject.source.utils.I18n.Get("config.sprintButton.desc"),
                 getValue: () => ModConfig.GetInstance().SprintButton,
                 setValue: value => ModConfig.GetInstance().SprintButton = value
             );
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Health Restore on Sleep",
-                optionDesc: "How much health player restore when they sleep (Default: 20)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.healthRestoreOnSleep.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.healthRestoreOnSleep.desc"),
                 optionGet: () => ModConfig.GetInstance().HealthRestoreOnSleep,
                 optionSet: value => ModConfig.GetInstance().HealthRestoreOnSleep = value
             );
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Stamina Regen. on Not Moving",
-                optionDesc: "How much stamina player restore every second when they are not moving (Default: 2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.staminaRegenOnNotMoving.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.staminaRegenOnNotMoving.desc"),
                 optionGet: () => ModConfig.GetInstance().StaminaRegenOnNotMovingPerSecond,
                 optionSet: value => ModConfig.GetInstance().StaminaRegenOnNotMovingPerSecond = value
             );
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Stamina Regen. on Sitting",
-                optionDesc: "How much extra stamina player restore every second when they are sitting (Default: 1)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.staminaRegenOnSitting.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.staminaRegenOnSitting.desc"),
                 optionGet: () => ModConfig.GetInstance().StaminaExtraRegenOnSittingPerSecond,
                 optionSet: value => ModConfig.GetInstance().StaminaExtraRegenOnSittingPerSecond = value
             );
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Stamina Regen. on Napping",
-                optionDesc: "How much extra stamina player restore every second when they are napping (Default: 2)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.staminaRegenOnNapping.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.staminaRegenOnNapping.desc"),
                 optionGet: () => ModConfig.GetInstance().StaminaExtraRegenOnNappingPerSecond,
                 optionSet: value => ModConfig.GetInstance().StaminaExtraRegenOnNappingPerSecond = value
             );
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Additional % Stamina Drain on Tool Use",
-                optionDesc: "How much extra stamina player lose in percentage when they use a tool (Default: 200 - 3x)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.additionalStaminaDrainOnTool.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.additionalStaminaDrainOnTool.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().AdditionalDrainOnToolUse,
                 optionSet: value => ModConfig.GetInstance().AdditionalDrainOnToolUse = (double)value
             );
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Stamina Drain on Running",
-                optionDesc: "How much stamina player lose every tick when they are running (Default: 0.01)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.staminaDrainOnRunning.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.staminaDrainOnRunning.desc"),
                 optionGet: () => ModConfig.GetInstance().StaminaDrainOnRunningPerTick,
                 optionSet: value => ModConfig.GetInstance().StaminaDrainOnRunningPerTick = value
             );
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Stamina Drain on Sprinting",
-                optionDesc: "How much stamina player lose every tick when they are sprinting (Default: 0.05)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.staminaDrainOnSprinting.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.staminaDrainOnSprinting.desc"),
                 optionGet: () => ModConfig.GetInstance().StaminaDrainOnSprintingPerTick,
                 optionSet: value => ModConfig.GetInstance().StaminaDrainOnSprintingPerTick = value
             );
 
 			api.StartNewPage(context.ModManifest, "Food Spoilage");
-            api.RegisterParagraph(context.ModManifest, "Options to configure the food spoilage system. Spoilage is tracked per pile within a stack and advances by one day each in-game day.");
+			api.OverridePageDisplayName(context.ModManifest, "Food Spoilage", StardewSurvivalProject.source.utils.I18n.Get("config.page.foodSpoilage.name"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.optionsToConfigureTheFood.text"));
 
-            api.RegisterParagraph(context.ModManifest, "--- Spoilage Durations ---");
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.spoilageDurations.text"));
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Crop Spoilage (days)",
-                optionDesc: "Days before raw crops, forage, and fish spoil. Applies to vegetables, fruits, flowers, greens, and fish (Default: 7)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.cropSpoilageDays.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.cropSpoilageDays.desc"),
                 optionGet: () => ModConfig.GetInstance().CropSpoilageDays,
                 optionSet: value => ModConfig.GetInstance().CropSpoilageDays = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Animal Produce Spoilage (days)",
-                optionDesc: "Days before animal products and artisan goods spoil. Applies to eggs, milk, cheese, mayo, syrup, and meat (Default: 14)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.animalProduceSpoilageDays.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.animalProduceSpoilageDays.desc"),
                 optionGet: () => ModConfig.GetInstance().ProduceSpoilageDays,
                 optionSet: value => ModConfig.GetInstance().ProduceSpoilageDays = value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Cooked Food Spoilage (days)",
-                optionDesc: "Days before cooked/prepared food spoils. Applies to all items in the cooking category (Default: 3)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.cookedFoodSpoilageDays.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.cookedFoodSpoilageDays.desc"),
                 optionGet: () => ModConfig.GetInstance().CookedFoodSpoilageDays,
                 optionSet: value => ModConfig.GetInstance().CookedFoodSpoilageDays = value
             );
 
-            api.RegisterParagraph(context.ModManifest, "--- Container Shelf-Life Extensions ---");
-            api.RegisterParagraph(context.ModManifest, "Each container extends how long food lasts by a percentage. A 100% extension doubles the shelf life.");
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.containerShelfLifeExtensions.text"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.eachContainerExtendsHowLong.text"));
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Chest Extension (%)",
-                optionDesc: "Percentage by which a regular chest extends food shelf life. E.g. 20 means a crop that normally lasts 7 days will last ~8.4 days in a chest (Default: 20)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.chestExtension.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.chestExtension.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().ChestSpoilageExtension,
                 optionSet: value => ModConfig.GetInstance().ChestSpoilageExtension = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Portable Cooler Extension (%)",
-                optionDesc: "Percentage by which the Portable Cooler extends food shelf life (Default: 50)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.portableCoolerExtension.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.portableCoolerExtension.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().CoolerSpoilageExtension,
                 optionSet: value => ModConfig.GetInstance().CoolerSpoilageExtension = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Mini Fridge Extension (%)",
-                optionDesc: "Percentage by which the Mini Fridge (and kitchen fridge) extends food shelf life (Default: 100)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.miniFridgeExtension.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.miniFridgeExtension.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().FridgeSpoilageExtension,
                 optionSet: value => ModConfig.GetInstance().FridgeSpoilageExtension = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Chest Freezer Extension (%)",
-                optionDesc: "Percentage by which the Chest Freezer extends food shelf life (Default: 250)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.chestFreezerExtension.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.chestFreezerExtension.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().FreezerSpoilageExtension,
                 optionSet: value => ModConfig.GetInstance().FreezerSpoilageExtension = (double)value
             );
 
             api.StartNewPage(context.ModManifest, "Sanity / Mood");
-            api.RegisterParagraph(context.ModManifest, "Configure the mood system. All threshold values are absolute mood numbers (not percentages). The mood meter runs from Min Value up to Cap.");
+            api.OverridePageDisplayName(context.ModManifest, "Sanity / Mood", StardewSurvivalProject.source.utils.I18n.Get("config.page.sanityMood.name"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.configureTheMoodSystemAll.text"));
 
-            api.RegisterParagraph(context.ModManifest, "--- Core Values ---");
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.coreValues.text"));
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Mood Cap",
-                optionDesc: "Maximum possible mood value. Mood cannot exceed this ceiling (Default: 120)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.moodCap.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.moodCap.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MoodCap,
                 optionSet: value => ModConfig.GetInstance().MoodCap = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Mood Base Value",
-                optionDesc: "Starting mood value for a new player or fresh save (Default: 50)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.moodBaseValue.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.moodBaseValue.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MoodBaseValue,
                 optionSet: value => ModConfig.GetInstance().MoodBaseValue = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Mood Minimum Value",
-                optionDesc: "Floor for the mood value. Mood cannot drop below this (Default: -40)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.moodMinimumValue.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.moodMinimumValue.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MoodMinValue,
                 optionSet: value => ModConfig.GetInstance().MoodMinValue = (double)value
             );
 
-            api.RegisterParagraph(context.ModManifest, "--- Mood Level Thresholds ---");
-            api.RegisterParagraph(context.ModManifest, "Mood below a threshold maps to that level. Levels in order: Distress < Sad < Discontent < Neutral < Content < Happy < Overjoy.");
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.moodLevelThresholds.text"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.moodBelowAThresholdMaps.text"));
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Distress Threshold",
-                optionDesc: "Mood below this value is considered Distress (Default: 10)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.distressThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.distressThreshold.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MoodDistressThreshold,
                 optionSet: value => ModConfig.GetInstance().MoodDistressThreshold = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Sad Threshold",
-                optionDesc: "Mood below this value (and at or above Distress) is considered Sad (Default: 25)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.sadThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.sadThreshold.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MoodSadThreshold,
                 optionSet: value => ModConfig.GetInstance().MoodSadThreshold = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Discontent Threshold",
-                optionDesc: "Mood below this value (and at or above Sad) is considered Discontent (Default: 40)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.discontentThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.discontentThreshold.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MoodDiscontentThreshold,
                 optionSet: value => ModConfig.GetInstance().MoodDiscontentThreshold = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Neutral Threshold",
-                optionDesc: "Mood below this value (and at or above Discontent) is considered Neutral (Default: 50)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.neutralThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.neutralThreshold.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MoodNeutralThreshold,
                 optionSet: value => ModConfig.GetInstance().MoodNeutralThreshold = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Content Threshold",
-                optionDesc: "Mood below this value (and at or above Neutral) is considered Content (Default: 65)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.contentThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.contentThreshold.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MoodContentThreshold,
                 optionSet: value => ModConfig.GetInstance().MoodContentThreshold = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Happy Threshold",
-                optionDesc: "Mood below this value (and at or above Content) is considered Happy. At or above = Overjoy (Default: 75)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.happyThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.happyThreshold.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MoodHappyThreshold,
                 optionSet: value => ModConfig.GetInstance().MoodHappyThreshold = (double)value
             );
 
-            api.RegisterParagraph(context.ModManifest, "--- Mental Break ---");
-            api.RegisterParagraph(context.ModManifest, "A mental break roll happens every 10 in-game minutes. The chance is checked only when mood is at that specific level.");
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.mentalBreak.text"));
+            api.RegisterParagraph(context.ModManifest, StardewSurvivalProject.source.utils.I18n.Get("config.aMentalBreakRollHappens.text"));
 
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Break Chance: Discontent (%)",
-                optionDesc: "Percentage chance per 10-minute tick of a mental break while Discontent (Default: 1)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.breakChanceDiscontent.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.breakChanceDiscontent.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MentalBreakChanceOnDiscontent,
                 optionSet: value => ModConfig.GetInstance().MentalBreakChanceOnDiscontent = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Break Chance: Sad (%)",
-                optionDesc: "Percentage chance per 10-minute tick of a mental break while Sad (Default: 5)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.breakChanceSad.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.breakChanceSad.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MentalBreakChanceOnSad,
                 optionSet: value => ModConfig.GetInstance().MentalBreakChanceOnSad = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Break Chance: Distress (%)",
-                optionDesc: "Percentage chance per 10-minute tick of a mental break while in Distress (Default: 20)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.breakChanceDistress.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.breakChanceDistress.desc"),
                 optionGet: () => (float)ModConfig.GetInstance().MentalBreakChanceOnDistress,
                 optionSet: value => ModConfig.GetInstance().MentalBreakChanceOnDistress = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
-                optionName: "Mental Break Duration (hours)",
-                optionDesc: "How many in-game hours the mental break lasts. In single player the clock is advanced; in multiplayer the player is frozen for the equivalent ticks (Default: 1)",
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.mentalBreakDurationHours.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.mentalBreakDurationHours.desc"),
                 optionGet: () => ModConfig.GetInstance().MentalBreakDurationHours,
                 optionSet: value => ModConfig.GetInstance().MentalBreakDurationHours = value
             );

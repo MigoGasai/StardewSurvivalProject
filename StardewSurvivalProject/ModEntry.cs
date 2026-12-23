@@ -72,6 +72,8 @@ namespace StardewSurvivalProject
             helper.Events.GameLoop.DayEnding += this.OnDayEnding;
             //for fever effect applying dice roll
             helper.Events.GameLoop.DayStarted += this.OnDayStarted;
+            //rebuild the config menu when the game language changes (language can be set after mod load)
+            helper.Events.Content.LocaleChanged += this.OnLocaleChanged;
             //for initializing generic config menu
             helper.Events.GameLoop.GameLaunched += this.OnGameLaunched;
             //for loading and patching assets (buff icon in particular)
@@ -404,6 +406,11 @@ namespace StardewSurvivalProject
             gameState.OnExit();
             hudRenderer = null;  // Clean up HUD renderer
             source.data.ItemNameCache.clearCache();
+        }
+
+        private void OnLocaleChanged(object sender, LocaleChangedEventArgs e)
+        {
+            source.api.ConfigMenu.Init(this);
         }
 
         private void OnGameLaunched(object sender, GameLaunchedEventArgs e)

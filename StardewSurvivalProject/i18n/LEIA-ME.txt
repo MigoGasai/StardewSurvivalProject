@@ -1,0 +1,15 @@
+COMO TRADUZIR / HOW TO TRANSLATE
+
+Os textos do mod (menu de configuracao, HUD, efeitos, dicas) ficam nestes arquivos, fora da DLL:
+  default.json = ingles (padrao, usado quando nao ha traducao)
+  pt.json      = portugues do Brasil
+
+Para criar outro idioma: copie default.json, renomeie para o codigo do idioma
+(es.json, fr.json, de.json, ru.json, ja.json, ko.json, zh.json, tr.json, it.json, hu.json...)
+e traduza SOMENTE o texto depois dos dois pontos. Nao mude as chaves (lado esquerdo).
+
+Regras:
+- Mantenha trechos como {{count}} , {{amount}} , {{days}} exatamente iguais.
+- Mantenha JSON valido (aspas e virgulas). Salve em UTF-8.
+- Se faltar uma chave, o SMAPI usa o texto em ingles.
+- O pacote [CP] StardewSurvivalProject tem a propria pasta i18n (nomes e descricoes dos itens).
