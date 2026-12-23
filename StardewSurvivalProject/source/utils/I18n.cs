@@ -23,6 +23,14 @@ namespace StardewSurvivalProject.source.utils
             cache.Clear();
         }
 
+        /// <summary>Like Get, but returns null when the key has no translation at all.</summary>
+        public static string TryGet(string key, object tokens = null)
+        {
+            if (translations == null) return null;
+            if (!translations.Get(key).HasValue()) return null;
+            return Get(key, tokens);
+        }
+
         public static string Get(string key, object tokens = null)
         {
             if (translations == null) return key;

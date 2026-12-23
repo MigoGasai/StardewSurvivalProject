@@ -226,13 +226,13 @@ namespace StardewSurvivalProject.source.ui
             var mood = player.mood;
             
             // Title line
-            lines.Add($"Mood: {mood.TotalMood:F1} ({mood.Level})");
-            lines.Add($"Base Mood: {mood.Value:F1}");
+            lines.Add(StardewSurvivalProject.source.utils.I18n.Get("mood.title", new { value = mood.TotalMood.ToString("F1"), level = StardewSurvivalProject.source.utils.MoodText.Level(mood.Level.ToString()) }));
+            lines.Add(StardewSurvivalProject.source.utils.I18n.Get("mood.base", new { value = mood.Value.ToString("F1") }));
             
             if (mood.MoodElements.Count > 0)
             {
                 lines.Add(""); // Empty line separator
-                lines.Add("Active Modifiers:");
+                lines.Add(StardewSurvivalProject.source.utils.I18n.Get("mood.modifiers"));
                 
                 // Sort by value (most positive first)
                 var sortedElements = mood.MoodElements.OrderByDescending(e => e.Value).ToList();
@@ -240,20 +240,20 @@ namespace StardewSurvivalProject.source.ui
                 foreach (var element in sortedElements)
                 {
                     string sign = element.Value >= 0 ? "+" : "";
-                    string valueLine = $"  {sign}{element.Value:F1} {element.Name}";
+                    string valueLine = $"  {sign}{element.Value:F1} {StardewSurvivalProject.source.utils.MoodText.Name(element.Name)}";
                     lines.Add(valueLine);
                     
                     // Add description on next line if it differs from name
                     if (!string.IsNullOrEmpty(element.Description) && element.Description != element.Name)
                     {
-                        lines.Add($"    {element.Description}");
+                        lines.Add($"    {StardewSurvivalProject.source.utils.MoodText.Description(element.Description)}");
                     }
                 }
             }
             else
             {
                 lines.Add("");
-                lines.Add("No active modifiers");
+                lines.Add(StardewSurvivalProject.source.utils.I18n.Get("mood.none"));
             }
 
             // Calculate tooltip dimensions
