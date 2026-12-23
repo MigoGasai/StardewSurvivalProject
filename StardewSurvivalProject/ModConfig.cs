@@ -24,6 +24,13 @@ namespace StardewSurvivalProject
         public SButton SprintButton { get; set; } = (SButton) Keys.LeftControl;
         public SButton SecondaryLayerButton { get; set; } = (SButton) Keys.LeftShift;
         public bool ScaleHungerRestoredWithTimeFromLastMeal { get; set; } = false;
+        // Saturation tuning (only used when the saturation option above is enabled)
+        public double SaturationDecayPerHour { get; set; } = 10;
+        public double SaturationActionDecayFactor { get; set; } = 1;
+        public int SatiatedHungerThreshold { get; set; } = 60;
+        public int SatiatedHungerDrainReductionPercent { get; set; } = 50;
+        public int EmptySaturationHungerDrainIncreasePercent { get; set; } = 25;
+        public int OvereatStomachacheThreshold { get; set; } = 90;
         public int FriendshipPenaltyOnNotFeedingSpouse { get; set; } = 50;
         public int HealthRestoreOnSleep { get; set; } = 20;
 

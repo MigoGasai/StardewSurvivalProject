@@ -106,6 +106,48 @@ namespace StardewSurvivalProject.source.api
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.saturationDecayPerHour.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.saturationDecayPerHour.desc"),
+                optionGet: () => ModConfig.GetInstance().SaturationDecayPerHour,
+                optionSet: value => ModConfig.GetInstance().SaturationDecayPerHour = value
+            );
+            api.RegisterSimpleOption(
+                mod: context.ModManifest,
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.saturationActionDecayFactor.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.saturationActionDecayFactor.desc"),
+                optionGet: () => ModConfig.GetInstance().SaturationActionDecayFactor,
+                optionSet: value => ModConfig.GetInstance().SaturationActionDecayFactor = value
+            );
+            api.RegisterSimpleOption(
+                mod: context.ModManifest,
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.satiatedHungerThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.satiatedHungerThreshold.desc"),
+                optionGet: () => ModConfig.GetInstance().SatiatedHungerThreshold,
+                optionSet: value => ModConfig.GetInstance().SatiatedHungerThreshold = value
+            );
+            api.RegisterSimpleOption(
+                mod: context.ModManifest,
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.satiatedHungerDrainReduction.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.satiatedHungerDrainReduction.desc"),
+                optionGet: () => ModConfig.GetInstance().SatiatedHungerDrainReductionPercent,
+                optionSet: value => ModConfig.GetInstance().SatiatedHungerDrainReductionPercent = value
+            );
+            api.RegisterSimpleOption(
+                mod: context.ModManifest,
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.emptySaturationHungerIncrease.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.emptySaturationHungerIncrease.desc"),
+                optionGet: () => ModConfig.GetInstance().EmptySaturationHungerDrainIncreasePercent,
+                optionSet: value => ModConfig.GetInstance().EmptySaturationHungerDrainIncreasePercent = value
+            );
+            api.RegisterSimpleOption(
+                mod: context.ModManifest,
+                optionName: StardewSurvivalProject.source.utils.I18n.Get("config.overeatStomachacheThreshold.name"),
+                optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.overeatStomachacheThreshold.desc"),
+                optionGet: () => ModConfig.GetInstance().OvereatStomachacheThreshold,
+                optionSet: value => ModConfig.GetInstance().OvereatStomachacheThreshold = value
+            );
+            api.RegisterSimpleOption(
+                mod: context.ModManifest,
                 optionName: StardewSurvivalProject.source.utils.I18n.Get("config.experimentalStaminaRework.name"),
                 optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.experimentalStaminaRework.desc"),
                 optionGet: () => ModConfig.GetInstance().UseStaminaRework,

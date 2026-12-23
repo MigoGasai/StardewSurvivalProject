@@ -162,7 +162,7 @@ namespace StardewSurvivalProject.source.systems
         public void ApplyHungerDrain(double amount)
         {
             if (player == null) return;
-            player.updateHungerThirstDrain(amount, 0, true);
+            player.updateHungerThirstDrain(amount, 0, true, false); // effect drain (stomachache) is not changed by satiety
         }
 
         /// <summary>

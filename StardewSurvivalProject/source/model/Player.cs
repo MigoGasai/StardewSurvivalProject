@@ -35,6 +35,13 @@ namespace StardewSurvivalProject.source.model
         //update drain passively, should happen every 10 in-game minutes
         public void updateDrain()
         {
+            var cfg = ModConfig.GetInstance();
+            // saturation is digested with time: SaturationDecayPerHour points per in-game hour (6 ticks of 10 minutes)
+            if (cfg.ScaleHungerRestoredWithTimeFromLastMeal && cfg.SaturationDecayPerHour > 0)
+            {
+                hunger.saturation = Math.Max(hunger.saturation - cfg.SaturationDecayPerHour / 6.0, 0);
+            }
+
             if (ModConfig.GetInstance().UsePassiveDrain)
             {
                 updateHungerThirstDrain(-ModConfig.GetInstance().PassiveHungerDrainRate, -ModConfig.GetInstance().PassiveThirstDrainRate);
@@ -61,13 +68,26 @@ namespace StardewSurvivalProject.source.model
             }
         }
 
-        public void updateHungerThirstDrain(double deltaHunger, double deltaThirst, bool reduceSaturation = true)
+        // Hunger drain multiplier from saturation: well fed (>= threshold) = slower hunger, empty saturation = faster hunger
+        private double getSatietyHungerDrainMultiplier()
         {
-            hunger.value += deltaHunger;
+            var cfg = ModConfig.GetInstance();
+            if (!cfg.ScaleHungerRestoredWithTimeFromLastMeal) return 1;
+            if (hunger.saturation >= cfg.SatiatedHungerThreshold)
+                return Math.Max(1 - cfg.SatiatedHungerDrainReductionPercent / 100.0, 0);
+            if (hunger.saturation <= 0)
+                return 1 + cfg.EmptySaturationHungerDrainIncreasePercent / 100.0;
+            return 1;
+        }
+
+        public void updateHungerThirstDrain(double deltaHunger, double deltaThirst, bool reduceSaturation = true, bool scaleBySatiety = true)
+        {
+            double appliedHunger = (scaleBySatiety && deltaHunger < 0) ? deltaHunger * getSatietyHungerDrainMultiplier() : deltaHunger;
+            hunger.value += appliedHunger;
             thirst.value += deltaThirst;
             if (reduceSaturation)
             {
-                hunger.saturation = Math.Max(hunger.saturation + deltaHunger * 3, 0);
+                hunger.saturation = Math.Max(hunger.saturation + deltaHunger * ModConfig.GetInstance().SaturationActionDecayFactor, 0);
             }
             checkIsDangerValue();
         }
@@ -78,6 +98,17 @@ namespace StardewSurvivalProject.source.model
             // modify addValue with saturation
             if (addValue > 0 && ModConfig.GetInstance().ScaleHungerRestoredWithTimeFromLastMeal)
             {
+                int overeatThreshold = ModConfig.GetInstance().OvereatStomachacheThreshold;
+                if (overeatThreshold > 0 && hunger.saturation >= overeatThreshold)
+                {
+                    // eating while already stuffed causes a stomachache
+                    StardewSurvivalProject.source.effects.EffectManager.applyEffect(StardewSurvivalProject.source.effects.EffectManager.stomachacheEffectIndex);
+                    Game1.addHUDMessage(new HUDMessage(StardewSurvivalProject.source.utils.I18n.Get("hud.overeat"), HUDMessage.error_type));
+                }
+                else if (hunger.saturation >= 99)
+                {
+                    Game1.addHUDMessage(new HUDMessage(StardewSurvivalProject.source.utils.I18n.Get("hud.tooFull"), HUDMessage.error_type));
+                }
                 addValue = addValue * Math.Max(1 - hunger.saturation / 100, 0);
                 // saturation is increased by 18.95 * ln(addValue + 1), capped at 100, if saturation is > 0, attempt to get the addValue from saturation before add the current addValue
                 double saturationAddValue = Math.Min(18.95 * Math.Log(addValue + 1), 100 - hunger.saturation);
