@@ -108,15 +108,15 @@ namespace StardewSurvivalProject.source.api
                 mod: context.ModManifest,
                 optionName: StardewSurvivalProject.source.utils.I18n.Get("config.saturationDecayPerHour.name"),
                 optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.saturationDecayPerHour.desc"),
-                optionGet: () => ModConfig.GetInstance().SaturationDecayPerHour,
-                optionSet: value => ModConfig.GetInstance().SaturationDecayPerHour = value
+                optionGet: () => (float)ModConfig.GetInstance().SaturationDecayPerHour,
+                optionSet: value => ModConfig.GetInstance().SaturationDecayPerHour = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
                 optionName: StardewSurvivalProject.source.utils.I18n.Get("config.saturationActionDecayFactor.name"),
                 optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.saturationActionDecayFactor.desc"),
-                optionGet: () => ModConfig.GetInstance().SaturationActionDecayFactor,
-                optionSet: value => ModConfig.GetInstance().SaturationActionDecayFactor = value
+                optionGet: () => (float)ModConfig.GetInstance().SaturationActionDecayFactor,
+                optionSet: value => ModConfig.GetInstance().SaturationActionDecayFactor = (double)value
             );
             api.RegisterSimpleOption(
                 mod: context.ModManifest,
