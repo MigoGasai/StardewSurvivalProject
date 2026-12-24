@@ -194,12 +194,15 @@ namespace StardewSurvivalProject.source.api
                 optionGet: () => ModConfig.GetInstance().UIOffsetY,
                 optionSet: value => ModConfig.GetInstance().UIOffsetY = value
             );
-            api.RegisterSimpleOption(
+            api.RegisterClampedOption(
                 mod: context.ModManifest,
                 optionName: StardewSurvivalProject.source.utils.I18n.Get("config.uiScale.name"),
                 optionDesc: StardewSurvivalProject.source.utils.I18n.Get("config.uiScale.desc"),
                 optionGet: () => ModConfig.GetInstance().UIScale,
-                optionSet: value => ModConfig.GetInstance().UIScale = value
+                optionSet: value => ModConfig.GetInstance().UIScale = value,
+                min: 1f,
+                max: 8f,
+                interval: 0.5f
             );
             api.RegisterChoiceOption(
                 mod: context.ModManifest,

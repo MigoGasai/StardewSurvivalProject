@@ -37,8 +37,6 @@ namespace StardewSurvivalProject.source.core
         /// <summary>
         /// Called every second to update effects and systems
         /// </summary>
-        private int lastSecondHealth = 0;
-
         public void OnSecondUpdate()
         {
             if (!IsInitialized) return;
@@ -48,13 +46,7 @@ namespace StardewSurvivalProject.source.core
                 return;
 
             ApplyEffects();
-            int healthBefore = Game1.player.health;
-            if (lastSecondHealth > 0 && healthBefore < lastSecondHealth - 4)
-                LogHelper.Info($"[health-debug] Health fell {lastSecondHealth} -> {healthBefore} within one second (thirst={playerStats.GetThirstPercentage():F2}, hunger={playerStats.GetHungerPercentage():F2}, stomachache={Game1.player.buffs.IsApplied("neroyuki.rlvalley/stomachache")})");
             ApplyEffectConsequences();
-            if (Game1.player.buffs.IsApplied("neroyuki.rlvalley/stomachache"))
-                LogHelper.Info($"[health-debug] stomachache tick: health {healthBefore} -> {Game1.player.health}");
-            lastSecondHealth = Game1.player.health;
             stamina.UpdateStaminaRegen(Game1.player);
         }
 

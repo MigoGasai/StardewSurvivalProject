@@ -145,7 +145,7 @@ namespace StardewSurvivalProject.source.model
                     data.TempControlObject tempControl = data.TempControlObjectDictionary.GetTempControlData(obj.name);
                     if (tempControl != null)
                     {
-                        LogHelper.Debug(obj.name);
+                        LogHelper.Verbose(obj.name);
                         //if this item need to be active
                         if (tempControl.needActive)
                         {
@@ -161,7 +161,7 @@ namespace StardewSurvivalProject.source.model
                     data.TempControlObject tempControl = data.TempControlObjectDictionary.GetTempControlData(obj.name);
                     if (tempControl != null)
                     {
-                        LogHelper.Debug(obj.name);
+                        LogHelper.Verbose(obj.name);
                         //if this item need to be active
                         if (tempControl.needActive)
                         {
@@ -172,16 +172,16 @@ namespace StardewSurvivalProject.source.model
                     }
                 }
 
-                LogHelper.Debug(tempControlDevices.Count.ToString());
+                LogHelper.Verbose(tempControlDevices.Count.ToString());
 
                 int area = location.Map.GetLayer("Back").Tiles.Array.Length;
-                LogHelper.Debug("temp = " + value);
+                LogHelper.Verbose("temp = " + value);
 
                 double power = area * value;
 
                 foreach (data.TempControlObject tempControlObj in tempControlDevices)
                 {
-                    LogHelper.Debug(tempControlObj.name);
+                    LogHelper.Verbose(tempControlObj.name);
                     //calculate indoor heating power base on core temp and range (assume full effectiveness if object is placed indoor)
                     if (tempControlObj.deviceType.Equals("general"))
                     {
@@ -201,7 +201,7 @@ namespace StardewSurvivalProject.source.model
 
                 value = power / area;
 
-                LogHelper.Debug("final temp = " + value);
+                LogHelper.Verbose("final temp = " + value);
             }
 
             this.value = value;
@@ -266,7 +266,7 @@ namespace StardewSurvivalProject.source.model
                 }
 
             }
-            LogHelper.Debug($"Final temperature modifier is {value - oldVal}");
+            LogHelper.Verbose($"Final temperature modifier is {value - oldVal}");
 
         }
 

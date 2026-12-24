@@ -48,12 +48,6 @@ namespace StardewSurvivalProject.source.model
             }
         }
 
-        private static void LogHelperInfo(string msg)
-        {
-            if (StardewSurvivalProject.source.LogHelper.Monitor != null)
-                StardewSurvivalProject.source.LogHelper.Info("[health-debug] " + msg);
-        }
-
         public void checkIsDangerValue()
         {
             if (hunger.value <= 0)
@@ -69,7 +63,6 @@ namespace StardewSurvivalProject.source.model
                 thirst.value = 0;
                 int healthPenalty = ModConfig.GetInstance().HealthPenaltyOnDehydration;
                 bindedFarmer.health -= healthPenalty; 
-                LogHelperInfo($"Dehydration penalty: -{healthPenalty} HP (thirst is 0, hunger={hunger.value:F1}, health now {bindedFarmer.health})");
                 Game1.currentLocation.playSound("ow");
                 Game1.hitShakeTimer = 100 * healthPenalty;
             }
@@ -176,9 +169,9 @@ namespace StardewSurvivalProject.source.model
             if (bindedFarmer.shirtItem.Value != null) shirt_name = bindedFarmer.shirtItem.Value.Name;
             if (bindedFarmer.pantsItem.Value != null) pants_name = bindedFarmer.pantsItem.Value.Name;
             if (bindedFarmer.boots.Value != null) boots_name = bindedFarmer.boots.Value.Name;
-            LogHelper.Debug($"hat={hat_name} shirt={shirt_name} pants={pants_name} boots={boots_name}");
+            LogHelper.Verbose($"hat={hat_name} shirt={shirt_name} pants={pants_name} boots={boots_name}");
             temp.updateComfortTemp(hat_name, shirt_name, pants_name, boots_name);
-            LogHelper.Debug($"temp={temp.MinComfortTemp} tempHi={temp.MaxComfortTemp}");
+            LogHelper.Verbose($"temp={temp.MinComfortTemp} tempHi={temp.MaxComfortTemp}");
             temp.BodyTempCalc(envTemp, (rand.NextDouble() * 0.2) - 0.1);
         }
 
